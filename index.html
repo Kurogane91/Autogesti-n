@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathLearn - Plataforma de Matemáticas Básicas</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <h1>Math<span>Learn</span></h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#modules"><i class="fas fa-book"></i> Módulos</a></li>
+                    <li><a href="#progress"><i class="fas fa-chart-line"></i> Progreso</a></li>
+                    <li><a href="#exercises"><i class="fas fa-pencil-alt"></i> Ejercicios</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-menu">
+                <div class="user-avatar">DG</div>
+                <span>Daniel Guzmán</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Domina las Matemáticas Básicas</h2>
+            <p>Plataforma interactiva para nivelación en fracciones, álgebra, trigonometría, geometría y derivadas. Diseñada para estudiantes de bachillerato y primeros semestres universitarios.</p>
+            <button class="cta-button" id="startLearning">
+                <i class="fas fa-play-circle"></i> Comenzar a Aprender
+            </button>
+        </div>
+    </section>
+
+    <!-- Módulos de Aprendizaje -->
+    <section class="modules-section" id="modules">
+        <div class="container">
+            <div class="section-title">
+                <h2>Módulos de Aprendizaje</h2>
+                <p>Selecciona un módulo para comenzar tu nivelación en matemáticas básicas</p>
+            </div>
+            <div class="modules-grid">
+
+
+                <!-- Módulo 1: Fracciones -->
+                <div class="module-card module-1">
+                    <div class="module-icon">
+                        <i class="fas fa-divide"></i>
+                    </div>
+                    <h3>Fracciones</h3>
+                    <p>Operaciones básicas, simplificación, conversiones y aplicaciones prácticas en problemas cotidianos.</p>
+                    
+                    <div class="module-progress">
+                        <div class="progress-bar">
+                            <div class="progress-bar" id="progressBar" style="width: 0;"></div>
+                        </div>
+                        <small>0% completado</small>
+                    </div>
+                    
+                    <a href="modules/fracciones.html" target="_blank" class="module-button">
+                    Continuar Módulo
+                    </a>
+
+
+                </div>
+                
+                <!-- Módulo 2: Álgebra -->
+                <div class="module-card module-2">
+                    <div class="module-icon">
+                        <i class="fas fa-superscript"></i>
+                    </div>
+                    <h3>Álgebra Elemental</h3>
+                    <p>Expresiones algebraicas, ecuaciones lineales y cuadráticas, sistemas de ecuaciones y factorización.</p>
+                    
+                    <div class="module-progress">
+                        <div class="progress-bar">
+                            <div class="progress-bar" id="progressBar" style="width: 0;"></div>
+                        </div>
+                        <small>0% completado</small>
+                    </div>
+                    
+                    <a href="modules/algebra.html" target="_blank" class="module-button">
+                    Continuar Módulo
+                    </a>
+                </div>
+                
+
+
+
+                <!-- Módulo 3: Trigonometría -->
+                <div class="module-card module-3">
+                    <div class="module-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3>Trigonometría Básica</h3>
+                    <p>Razones trigonométricas, identidades, resolución de triángulos y aplicaciones prácticas.</p>
+                    
+                    <div class="module-progress">
+                        <div class="progress-bar">
+                            <div class="progress-bar" id="progressBar" style="width: 0;"></div>
+                        </div>
+                        <small>0% completado</small>
+                    </div>
+                    
+                    <a href="modules/trigonometria.html" target="_blank" class="module-button">
+                    Continuar Módulo
+                    </a>
+                </div>
+                
+
+
+
+                <!-- Módulo 4: Geometría -->
+                <div class="module-card module-4">
+                    <div class="module-icon">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <h3>Geometría Plana</h3>
+                    <p>Propiedades de figuras, cálculo de perímetros y áreas, teoremas fundamentales y geometría coordenada.</p>
+                    
+                    <div class="module-progress">
+                        <div class="progress-bar">
+                            <div class="progress-bar" id="progressBar" style="width: 0;"></div>
+                        </div>
+                        <small>0% completado</small>
+                    </div>
+                    
+                    <a href="modules/geometria.html" target="_blank" class="module-button">
+                    Continuar Módulo
+                    </a>
+                </div>
+                
+
+
+
+                <!-- Módulo 5: Derivadas -->
+                <div class="module-card module-5">
+                    <div class="module-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Derivadas Introductorias</h3>
+                    <p>Concepto de derivada, reglas básicas de derivación, aplicaciones a problemas de optimización y física.</p>
+                    
+                    <div class="module-progress">
+                        <div class="progress-bar">
+                            <div class="progress-bar" id="progressBar" style="width: 0;"></div>
+                        </div>
+                        <small>0% completado</small>
+                    </div>
+                    
+                    <a href="modules/derivadas.html" target="_blank" class="module-button">
+                    Continuar Módulo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panel de Progreso -->
+    <section class="progress-section" id="progress">
+        <div class="container">
+            <div class="progress-header">
+                <h2>Tu Progreso de Aprendizaje</h2>
+                <button class="cta-button" id="viewDetails">
+                    <i class="fas fa-chart-bar"></i> Ver Detalles
+                </button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-value">8</div>
+                    <p>Lecciones Completadas</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <div class="stat-value">245</div>
+                    <p>Puntos Obtenidos</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-value">12.5h</div>
+                    <p>Tiempo de Estudio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ejercicio Interactivo -->
+    <section class="interactive-section" id="exercises">
+        <div class="container">
+            <h2>Ejercicio Interactivo: Fracciones</h2>
+            <p>Resuelve el siguiente ejercicio para practicar lo aprendido</p>
+            
+            <div class="exercise">
+                <h4>¿Cuál es el resultado de simplificar la fracción 24/36?</h4>
+                
+                <div class="options" id="options">
+                    <div class="option" data-value="1">2/3</div>
+                    <div class="option" data-value="2">3/4</div>
+                    <div class="option" data-value="3">4/6</div>
+                    <div class="option" data-value="4">12/18</div>
+                </div>
+                
+                <button class="exercise-button" id="checkAnswer">
+                    <i class="fas fa-check"></i> Verificar Respuesta
+                </button>
+                
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MathLearn</h3>
+                    <p>Plataforma educativa desarrollada como proyecto de práctica por Daniel Antonio Guzmán Martínez, estudiante de Matemáticas.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Módulos</h3>
+                    <ul>
+                        <li><a href="#">Fracciones</a></li>
+                        <li><a href="#">Álgebra Elemental</a></li>
+                        <li><a href="#">Trigonometría Básica</a></li>
+                        <li><a href="#">Geometría Plana</a></li>
+                        <li><a href="#">Derivadas Introductorias</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Ejercicios Interactivos</a></li>
+                        <li><a href="#">Video Lecciones</a></li>
+                        <li><a href="#">Guías de Estudio</a></li>
+                        <li><a href="#">Foro de Dudas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Proyecto Konemprendimiento<br>Escuela de Negocios<br>Código: 614202016</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MathLearn - Plataforma de Nivelación en Matemáticas Básicas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+
+    </body>
+</html>

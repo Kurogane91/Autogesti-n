@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Derivadas</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- MathJax -->
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<style>
+    /* Tablas matemáticas largas */
+.product-table {
+    overflow-x: auto;
+    padding: 18px;
+}
+
+.product-table mjx-container {
+    min-width: 700px;
+}
+
+/* Tarjeta de práctica */
+.practice-card {
+    background-color: #f8f9fa;
+    border-left: 5px solid var(--secondary);
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 8px;
+}
+
+.practice-card h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.practice-card p {
+    margin-bottom: 12px;
+}
+</style>
+
+
+
+
+
+<section class="hero">
+<div class="container">
+    <h1>Módulo: Derivadas</h1>
+    <p>Introducción al cálculo diferencial y la tasa de cambio.</p>
+</div>
+</section>
+
+<section class="interactive-section">
+<div class="container">
+
+
+<!-- SECCIÓN 1 -->
+<div class="topic-section">
+    <h2>1. ¿Qué es una derivada?</h2>
+
+    <div class="definition-box">
+        <p>
+            La <strong>derivada</strong> es una herramienta del cálculo que permite estudiar
+            cómo cambia una función en un punto determinado. En otras palabras, nos ayuda a
+            saber qué tan rápido aumenta o disminuye una cantidad.
+        </p>
+
+        <p>
+            Si una función representa una posición, la derivada puede representar la velocidad.
+            Si una función representa una ganancia, la derivada puede indicar cómo cambia esa
+            ganancia cuando aumenta la producción o el tiempo.
+        </p>
+
+        <div class="math-expression">
+            \[
+            f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+            \]
+        </div>
+
+        <p>
+            Esta expresión se conoce como la <strong>definición formal de derivada</strong>.
+            Aunque parece compleja al inicio, su idea central es comparar el cambio de la función
+            con el cambio de la variable.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Idea sencilla:</strong></p>
+        <p>
+            Si una función cambia mucho en poco tiempo, su derivada será grande. Si cambia poco,
+            su derivada será pequeña. Si no cambia, su derivada será cero.
+        </p>
+
+        <div class="math-expression">
+            \[
+            \text{Derivada} = \frac{\text{cambio en la función}}{\text{cambio en la variable}}
+            \]
+        </div>
+    </div>
+</div>
+
+
+<!-- SECCIÓN 2 -->
+<div class="topic-section">
+    <h2>2. Interpretación de la Derivada</h2>
+
+    <h3>2.1 Interpretación como tasa de cambio</h3>
+
+    <div class="definition-box">
+        <p>
+            La derivada representa una <strong>tasa de cambio instantánea</strong>.
+            Esto significa que permite analizar cómo cambia una cantidad exactamente en un punto,
+            no solamente en un intervalo.
+        </p>
+
+        <p>
+            Por ejemplo, si una función representa la distancia recorrida por un automóvil,
+            su derivada representa la velocidad en un instante específico.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo contextual:</strong></p>
+
+        <p>
+            Supongamos que la posición de un objeto está dada por:
+        </p>
+
+        <div class="math-expression">
+            \[
+            s(t) = t^2
+            \]
+        </div>
+
+        <p>
+            Su derivada es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            s'(t) = 2t
+            \]
+        </div>
+
+        <p>
+            Esto significa que la velocidad del objeto depende del tiempo. Si \(t=3\), entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            s'(3) = 2(3)=6
+            \]
+        </div>
+
+        <p>
+            Por lo tanto, en ese instante la velocidad es de 6 unidades por segundo.
+        </p>
+    </div>
+
+    <h3>2.2 Interpretación geométrica</h3>
+
+    <div class="definition-box">
+        <p>
+            Geométricamente, la derivada representa la <strong>pendiente de la recta tangente</strong>
+            a la gráfica de una función en un punto.
+        </p>
+
+        <div class="math-expression">
+            \[
+            \text{La derivada es la pendiente de la recta tangente}
+            \]
+        </div>
+
+        <p>
+            Si la pendiente es positiva, la función está creciendo. Si la pendiente es negativa,
+            la función está decreciendo. Si la pendiente es cero, la gráfica puede tener un punto máximo,
+            mínimo o un tramo horizontal.
+        </p>
+    </div>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Valor de la derivada} & \textbf{Comportamiento} & \textbf{Interpretación} \\
+        \hline
+        f'(x)>0 & \text{La función crece} & \text{Pendiente positiva} \\
+        \hline
+        f'(x)<0 & \text{La función decrece} & \text{Pendiente negativa} \\
+        \hline
+        f'(x)=0 & \text{Pendiente horizontal} & \text{Posible máximo o mínimo} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 3 -->
+<div class="topic-section">
+    <h2>3. Reglas Básicas de Derivación</h2>
+
+    <div class="definition-box">
+        <p>
+            Las reglas de derivación permiten encontrar derivadas sin usar siempre la definición formal
+            con límites. Estas reglas facilitan el trabajo y son la base para resolver ejercicios más avanzados.
+        </p>
+    </div>
+
+    <h3>3.1 Tabla de reglas principales</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Regla} & \textbf{Fórmula} & \textbf{Ejemplo} \\
+        \hline
+        \text{Constante} & \frac{d}{dx}(c)=0 & \frac{d}{dx}(7)=0 \\
+        \hline
+        \text{Potencia} & \frac{d}{dx}(x^n)=nx^{n-1} & \frac{d}{dx}(x^4)=4x^3 \\
+        \hline
+        \text{Constante por función} & \frac{d}{dx}[cf(x)]=cf'(x) & \frac{d}{dx}(5x^2)=10x \\
+        \hline
+        \text{Suma} & (f+g)'=f'+g' & \frac{d}{dx}(x^2+x)=2x+1 \\
+        \hline
+        \text{Resta} & (f-g)'=f'-g' & \frac{d}{dx}(x^3-x)=3x^2-1 \\
+        \hline
+        \text{Producto} & (fg)'=f'g+fg' & \frac{d}{dx}(x^2\sin x) \\
+        \hline
+        \text{Cociente} & \left(\frac{f}{g}\right)'=\frac{f'g-fg'}{g^2} & \frac{d}{dx}\left(\frac{x^2}{x+1}\right) \\
+        \hline
+        \text{Cadena} & [f(g(x))]'=f'(g(x))g'(x) & \frac{d}{dx}(3x+1)^2 \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <h3>3.2 Regla de la potencia</h3>
+
+    <div class="definition-box">
+        <p>
+            La regla de la potencia se usa cuando la variable está elevada a un exponente.
+            El exponente baja a multiplicar y luego se le resta 1 al exponente original.
+        </p>
+
+        <div class="math-expression">
+            \[
+            \frac{d}{dx}(x^n)=nx^{n-1}
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplos:</strong></p>
+
+        <div class="math-expression">
+            \[
+            \frac{d}{dx}(x^5)=5x^4
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            \frac{d}{dx}(x^3)=3x^2
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            \frac{d}{dx}(x)=1
+            \]
+        </div>
+    </div>
+</div>
+
+
+<!-- SECCIÓN 4 -->
+<div class="topic-section">
+    <h2>4. Derivadas de Funciones Básicas</h2>
+
+    <div class="definition-box">
+        <p>
+            Algunas funciones aparecen con frecuencia en cálculo. Por eso, es importante reconocer
+            sus derivadas básicas.
+        </p>
+    </div>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Función} & \textbf{Derivada} \\
+        \hline
+        f(x)=c & f'(x)=0 \\
+        \hline
+        f(x)=x & f'(x)=1 \\
+        \hline
+        f(x)=x^n & f'(x)=nx^{n-1} \\
+        \hline
+        f(x)=\sqrt{x} & f'(x)=\frac{1}{2\sqrt{x}} \\
+        \hline
+        f(x)=\frac{1}{x} & f'(x)=-\frac{1}{x^2} \\
+        \hline
+        f(x)=e^x & f'(x)=e^x \\
+        \hline
+        f(x)=\ln(x) & f'(x)=\frac{1}{x} \\
+        \hline
+        f(x)=\sin(x) & f'(x)=\cos(x) \\
+        \hline
+        f(x)=\cos(x) & f'(x)=-\sin(x) \\
+        \hline
+        f(x)=\tan(x) & f'(x)=\sec^2(x) \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 5 -->
+<div class="topic-section">
+    <h2>5. Ejemplos Resueltos Paso a Paso</h2>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 1: Derivar una potencia</strong></p>
+
+        <p>Derivar:</p>
+
+        <div class="math-expression">
+            \[
+            f(x)=x^3
+            \]
+        </div>
+
+        <p>Aplicamos la regla de la potencia:</p>
+
+        <div class="math-expression">
+            \[
+            f'(x)=3x^{3-1}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=3x^2
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 2: Derivar un polinomio</strong></p>
+
+        <p>Derivar:</p>
+
+        <div class="math-expression">
+            \[
+            f(x)=2x^2+3x-5
+            \]
+        </div>
+
+        <p>Derivamos término por término:</p>
+
+        <div class="math-expression">
+            \[
+            \frac{d}{dx}(2x^2)=4x
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            \frac{d}{dx}(3x)=3
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            \frac{d}{dx}(-5)=0
+            \]
+        </div>
+
+        <p>Por lo tanto:</p>
+
+        <div class="math-expression">
+            \[
+            f'(x)=4x+3
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 3: Regla del producto</strong></p>
+
+        <p>Derivar:</p>
+
+        <div class="math-expression">
+            \[
+            f(x)=x^2(x+1)
+            \]
+        </div>
+
+        <p>Identificamos:</p>
+
+        <div class="math-expression">
+            \[
+            u=x^2, \quad v=x+1
+            \]
+        </div>
+
+        <p>Entonces:</p>
+
+        <div class="math-expression">
+            \[
+            u'=2x, \quad v'=1
+            \]
+        </div>
+
+        <p>Aplicamos la regla del producto:</p>
+
+        <div class="math-expression">
+            \[
+            (uv)'=u'v+uv'
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=2x(x+1)+x^2(1)
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=2x^2+2x+x^2=3x^2+2x
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 4: Regla del cociente</strong></p>
+
+        <p>Derivar:</p>
+
+        <div class="math-expression">
+            \[
+            f(x)=\frac{x^2}{x+1}
+            \]
+        </div>
+
+        <p>Identificamos:</p>
+
+        <div class="math-expression">
+            \[
+            u=x^2,\quad v=x+1
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            u'=2x,\quad v'=1
+            \]
+        </div>
+
+        <p>Aplicamos:</p>
+
+        <div class="math-expression">
+            \[
+            \left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=\frac{2x(x+1)-x^2(1)}{(x+1)^2}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=\frac{2x^2+2x-x^2}{(x+1)^2}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=\frac{x^2+2x}{(x+1)^2}
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 5: Regla de la cadena</strong></p>
+
+        <p>Derivar:</p>
+
+        <div class="math-expression">
+            \[
+            f(x)=(3x+1)^2
+            \]
+        </div>
+
+        <p>
+            La función externa es elevar al cuadrado y la función interna es \(3x+1\).
+        </p>
+
+        <div class="math-expression">
+            \[
+            f'(x)=2(3x+1)(3)
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=6(3x+1)
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            f'(x)=18x+6
+            \]
+        </div>
+    </div>
+</div>
+
+
+<!-- SECCIÓN 6 -->
+<div class="topic-section">
+    <h2>6. Aplicaciones de la Derivada</h2>
+
+    <div class="definition-box">
+        <p>
+            Las derivadas no solo sirven para resolver ejercicios algebraicos. También permiten analizar
+            situaciones reales en las que una cantidad cambia respecto a otra.
+        </p>
+    </div>
+
+    <h3>6.1 Velocidad instantánea</h3>
+
+    <div class="example-box">
+        <p><strong>Problema:</strong></p>
+
+        <p>
+            La posición de un objeto está dada por:
+        </p>
+
+        <div class="math-expression">
+            \[
+            s(t)=t^2+2t
+            \]
+        </div>
+
+        <p>
+            donde \(s(t)\) representa la posición en metros y \(t\) el tiempo en segundos.
+            ¿Cuál es la velocidad en \(t=3\)?
+        </p>
+
+        <p><strong>Solución:</strong></p>
+
+        <p>Derivamos la posición para obtener la velocidad:</p>
+
+        <div class="math-expression">
+            \[
+            v(t)=s'(t)=2t+2
+            \]
+        </div>
+
+        <p>Evaluamos en \(t=3\):</p>
+
+        <div class="math-expression">
+            \[
+            v(3)=2(3)+2=8
+            \]
+        </div>
+
+        <p>
+            La velocidad en ese instante es de <strong>8 metros por segundo</strong>.
+        </p>
+    </div>
+
+    <h3>6.2 Crecimiento y decrecimiento</h3>
+
+    <div class="definition-box">
+        <p>
+            La derivada permite saber si una función está creciendo o decreciendo.
+        </p>
+
+        <ul class="clean-list">
+            <li>Si \(f'(x)>0\), la función crece.</li>
+            <li>Si \(f'(x)<0\), la función decrece.</li>
+            <li>Si \(f'(x)=0\), puede existir un punto crítico.</li>
+        </ul>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <p>
+            Sea:
+        </p>
+
+        <div class="math-expression">
+            \[
+            f(x)=x^2-4x
+            \]
+        </div>
+
+        <p>Derivamos:</p>
+
+        <div class="math-expression">
+            \[
+            f'(x)=2x-4
+            \]
+        </div>
+
+        <p>Buscamos el punto crítico:</p>
+
+        <div class="math-expression">
+            \[
+            2x-4=0
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x=2
+            \]
+        </div>
+
+        <p>
+            Este valor ayuda a analizar dónde la función puede cambiar de comportamiento.
+        </p>
+    </div>
+
+    <h3>6.3 Optimización básica</h3>
+
+    <div class="example-box">
+        <p><strong>Problema:</strong></p>
+
+        <p>
+            La ganancia de una pequeña empresa está modelada por:
+        </p>
+
+        <div class="math-expression">
+            \[
+            G(x)=-x^2+10x
+            \]
+        </div>
+
+        <p>
+            donde \(x\) representa la cantidad de productos vendidos. ¿Para qué valor de \(x\)
+            la ganancia alcanza un punto máximo?
+        </p>
+
+        <p><strong>Solución:</strong></p>
+
+        <p>Derivamos:</p>
+
+        <div class="math-expression">
+            \[
+            G'(x)=-2x+10
+            \]
+        </div>
+
+        <p>Igualamos a cero:</p>
+
+        <div class="math-expression">
+            \[
+            -2x+10=0
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x=5
+            \]
+        </div>
+
+        <p>
+            La ganancia alcanza su máximo cuando se venden <strong>5 productos</strong>,
+            según este modelo simplificado.
+        </p>
+    </div>
+</div>
+
+
+<!-- SECCIÓN 7 -->
+<div class="topic-section">
+    <h2>7. Gráfica de Función y Derivada</h2>
+
+    <div class="definition-box">
+        <p>
+            En la siguiente gráfica se compara una función con su derivada. La función usada es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            f(x)=x^2
+            \]
+        </div>
+
+        <p>
+            Su derivada es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            f'(x)=2x
+            \]
+        </div>
+
+        <p>
+            Observa que cuando \(x<0\), la derivada es negativa y la función decrece.
+            Cuando \(x>0\), la derivada es positiva y la función crece.
+            En \(x=0\), la derivada vale cero.
+        </p>
+    </div>
+
+    <canvas id="graficaDerivada"></canvas>
+</div>
+
+
+<!-- SECCIÓN 8 -->
+<div class="topic-section">
+    <h2>8. Ejercicios de Práctica</h2>
+
+    <div class="practice-card">
+        <h3>Resuelve en tu cuaderno</h3>
+
+        <p><strong>1.</strong> Deriva la siguiente función:</p>
+        <div class="math-expression">
+            \[
+            f(x)=x^4
+            \]
+        </div>
+
+        <p><strong>2.</strong> Deriva:</p>
+        <div class="math-expression">
+            \[
+            f(x)=3x^3-2x^2+5x-7
+            \]
+        </div>
+
+        <p><strong>3.</strong> Deriva usando la regla del producto:</p>
+        <div class="math-expression">
+            \[
+            f(x)=x(x^2+1)
+            \]
+        </div>
+
+        <p><strong>4.</strong> Deriva usando la regla de la cadena:</p>
+        <div class="math-expression">
+            \[
+            f(x)=(2x-3)^4
+            \]
+        </div>
+
+        <p><strong>5.</strong> La posición de un objeto está dada por:</p>
+        <div class="math-expression">
+            \[
+            s(t)=4t^2+t
+            \]
+        </div>
+        <p>
+            Encuentra la velocidad cuando \(t=2\).
+        </p>
+
+        <p><strong>6.</strong> Determina el punto crítico de:</p>
+        <div class="math-expression">
+            \[
+            f(x)=x^2-6x+8
+            \]
+        </div>
+    </div>
+</div>
+
+
+
+<footer class="module-footer">
+<div class="container">
+<p>Módulo de Derivadas</p>
+</div>
+</footer>
+
+
+
+
+<script>
+function f(x) {
+    return x * x;
+}
+
+function df(x) {
+    return 2 * x;
+}
+
+let xValues = [];
+let yValues = [];
+let yDerivada = [];
+
+for (let x = -5; x <= 5; x += 0.5) {
+    xValues.push(x.toFixed(1));
+    yValues.push(f(x));
+    yDerivada.push(df(x));
+}
+
+new Chart(document.getElementById("graficaDerivada"), {
+    type: 'line',
+    data: {
+        labels: xValues,
+        datasets: [
+            {
+                label: 'Función: f(x) = x²',
+                data: yValues,
+                borderWidth: 2,
+                tension: 0.3
+            },
+            {
+                label: "Derivada: f'(x) = 2x",
+                data: yDerivada,
+                borderWidth: 2,
+                tension: 0.3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            title: {
+                display: true,
+                text: 'Comparación entre una función y su derivada'
+            },
+            legend: {
+                display: true
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: false
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

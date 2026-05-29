@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Trigonometría</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- MathJax -->
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+
+<body>
+
+<section class="hero">
+<div class="container">
+    <h1>Módulo: Trigonometría</h1>
+    <p>Estudio de funciones trigonométricas, identidades y su representación gráfica.</p>
+</div>
+</section>
+
+<section class="interactive-section">
+<div class="container">
+
+
+<!-- SECCIÓN 1 -->
+<div class="topic-section">
+    <h2>1. Introducción a la Trigonometría</h2>
+
+    <div class="definition-box">
+        <p>
+            La <strong>trigonometría</strong> es una rama de las matemáticas que estudia las relaciones
+            entre los lados y los ángulos de los triángulos. Es especialmente útil para resolver problemas
+            donde aparecen medidas, inclinaciones, alturas, distancias y movimientos periódicos.
+        </p>
+
+        <p>
+            Aunque muchas veces inicia con el estudio del triángulo rectángulo, la trigonometría también
+            se utiliza para analizar ondas, sonidos, señales, movimientos circulares, arquitectura,
+            física, navegación y tecnología.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplos de uso:</strong></p>
+        <ul class="clean-list">
+            <li>Calcular la altura de un edificio usando su sombra.</li>
+            <li>Determinar la inclinación de una rampa.</li>
+            <li>Analizar el movimiento de una onda.</li>
+            <li>Representar fenómenos que se repiten, como ciclos o vibraciones.</li>
+        </ul>
+    </div>
+</div>
+
+
+<!-- SECCIÓN 2 -->
+<div class="topic-section">
+    <h2>2. Razones Trigonométricas en el Triángulo Rectángulo</h2>
+
+    <div class="definition-box">
+        <p>
+            En un <strong>triángulo rectángulo</strong>, es decir, un triángulo que tiene un ángulo de \(90^\circ\),
+            podemos relacionar sus lados con sus ángulos mediante las razones trigonométricas.
+        </p>
+
+        <p>
+            Para un ángulo \(\theta\), los lados se identifican así:
+        </p>
+
+        <ul class="clean-list">
+            <li><strong>Hipotenusa:</strong> es el lado más largo y está frente al ángulo recto.</li>
+            <li><strong>Cateto opuesto:</strong> es el lado que está frente al ángulo \(\theta\).</li>
+            <li><strong>Cateto adyacente:</strong> es el lado que está junto al ángulo \(\theta\), sin contar la hipotenusa.</li>
+        </ul>
+    </div>
+
+    <h3>2.1 Razones principales</h3>
+
+    <div class="math-expression">
+        \[
+        \sin(\theta) = \frac{\text{cateto opuesto}}{\text{hipotenusa}}
+        \]
+    </div>
+
+    <div class="math-expression">
+        \[
+        \cos(\theta) = \frac{\text{cateto adyacente}}{\text{hipotenusa}}
+        \]
+    </div>
+
+    <div class="math-expression">
+        \[
+        \tan(\theta) = \frac{\text{cateto opuesto}}{\text{cateto adyacente}}
+        \]
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <p>
+            Si en un triángulo rectángulo el cateto opuesto mide \(3\), el cateto adyacente mide \(4\)
+            y la hipotenusa mide \(5\), entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            \sin(\theta) = \frac{3}{5}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            \cos(\theta) = \frac{4}{5}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            \tan(\theta) = \frac{3}{4}
+            \]
+        </div>
+    </div>
+
+    <h3>2.2 Razones recíprocas</h3>
+
+    <div class="definition-box">
+        <p>
+            Además del seno, coseno y tangente, existen tres razones recíprocas:
+            <strong>cosecante</strong>, <strong>secante</strong> y <strong>cotangente</strong>.
+        </p>
+    </div>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Razón} & \textbf{Definición} & \textbf{Relación recíproca} \\
+        \hline
+        \sin(\theta) & \frac{\text{opuesto}}{\text{hipotenusa}} & \csc(\theta)=\frac{1}{\sin(\theta)} \\
+        \hline
+        \cos(\theta) & \frac{\text{adyacente}}{\text{hipotenusa}} & \sec(\theta)=\frac{1}{\cos(\theta)} \\
+        \hline
+        \tan(\theta) & \frac{\text{opuesto}}{\text{adyacente}} & \cot(\theta)=\frac{1}{\tan(\theta)} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 3 -->
+<div class="topic-section">
+    <h2>3. Ángulos, Grados y Radianes</h2>
+
+    <div class="definition-box">
+        <p>
+            Los ángulos se pueden medir en <strong>grados</strong> o en <strong>radianes</strong>.
+            En trigonometría es común trabajar con ambas unidades.
+        </p>
+
+        <div class="math-expression">
+            \[
+            180^\circ = \pi \text{ rad}
+            \]
+        </div>
+
+        <p>
+            Esto significa que una vuelta completa equivale a:
+        </p>
+
+        <div class="math-expression">
+            \[
+            360^\circ = 2\pi \text{ rad}
+            \]
+        </div>
+    </div>
+
+    <h3>3.1 Conversión entre grados y radianes</h3>
+
+    <div class="math-expression">
+        \[
+        \text{Radianes} = \text{Grados} \cdot \frac{\pi}{180}
+        \]
+    </div>
+
+    <div class="math-expression">
+        \[
+        \text{Grados} = \text{Radianes} \cdot \frac{180}{\pi}
+        \]
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 1: convertir \(60^\circ\) a radianes</strong></p>
+
+        <div class="math-expression">
+            \[
+            60^\circ \cdot \frac{\pi}{180} = \frac{\pi}{3}
+            \]
+        </div>
+
+        <p>
+            Por lo tanto:
+        </p>
+
+        <div class="math-expression">
+            \[
+            60^\circ = \frac{\pi}{3}
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 2: convertir \(\frac{\pi}{4}\) a grados</strong></p>
+
+        <div class="math-expression">
+            \[
+            \frac{\pi}{4} \cdot \frac{180}{\pi} = 45^\circ
+            \]
+        </div>
+    </div>
+
+    <h3>3.2 Ángulos notables</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|c|c|}
+        \hline
+        \textbf{Grados} & \textbf{Radianes} & \sin(\theta) & \cos(\theta) & \tan(\theta) \\
+        \hline
+        0^\circ & 0 & 0 & 1 & 0 \\
+        \hline
+        30^\circ & \frac{\pi}{6} & \frac{1}{2} & \frac{\sqrt{3}}{2} & \frac{\sqrt{3}}{3} \\
+        \hline
+        45^\circ & \frac{\pi}{4} & \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2} & 1 \\
+        \hline
+        60^\circ & \frac{\pi}{3} & \frac{\sqrt{3}}{2} & \frac{1}{2} & \sqrt{3} \\
+        \hline
+        90^\circ & \frac{\pi}{2} & 1 & 0 & \text{No definida} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 4 -->
+<div class="topic-section">
+    <h2>4. Función Seno</h2>
+
+    <div class="definition-box">
+        <p>
+            La función seno se representa como:
+        </p>
+
+        <div class="math-expression">
+            \[
+            y = \sin(x)
+            \]
+        </div>
+
+        <p>
+            Es una función periódica, lo que significa que su comportamiento se repite cada cierto intervalo.
+            Su gráfica oscila entre \(-1\) y \(1\).
+        </p>
+    </div>
+
+    <canvas id="senoChart"></canvas>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Característica} & \textbf{Valor} \\
+        \hline
+        \text{Dominio} & \mathbb{R} \\
+        \hline
+        \text{Rango} & [-1,1] \\
+        \hline
+        \text{Periodo} & 2\pi \\
+        \hline
+        \text{Amplitud} & 1 \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 5 -->
+<div class="topic-section">
+    <h2>5. Función Coseno</h2>
+
+    <div class="definition-box">
+        <p>
+            La función coseno se representa como:
+        </p>
+
+        <div class="math-expression">
+            \[
+            y = \cos(x)
+            \]
+        </div>
+
+        <p>
+            Al igual que el seno, es una función periódica. También oscila entre \(-1\) y \(1\),
+            pero inicia en \(1\) cuando \(x = 0\).
+        </p>
+    </div>
+
+    <canvas id="cosenoChart"></canvas>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Característica} & \textbf{Valor} \\
+        \hline
+        \text{Dominio} & \mathbb{R} \\
+        \hline
+        \text{Rango} & [-1,1] \\
+        \hline
+        \text{Periodo} & 2\pi \\
+        \hline
+        \text{Amplitud} & 1 \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 6 -->
+<div class="topic-section">
+    <h2>6. Función Tangente</h2>
+
+    <div class="definition-box">
+        <p>
+            La función tangente se representa como:
+        </p>
+
+        <div class="math-expression">
+            \[
+            y = \tan(x)
+            \]
+        </div>
+
+        <p>
+            La tangente se puede expresar como el cociente entre seno y coseno:
+        </p>
+
+        <div class="math-expression">
+            \[
+            \tan(x) = \frac{\sin(x)}{\cos(x)}
+            \]
+        </div>
+
+        <p>
+            Esta función no está definida cuando \(\cos(x)=0\), por eso su gráfica tiene asíntotas verticales.
+        </p>
+    </div>
+
+    <canvas id="tangenteChart"></canvas>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Característica} & \textbf{Valor} \\
+        \hline
+        \text{Dominio} & x \neq \frac{\pi}{2}+k\pi,\; k\in\mathbb{Z} \\
+        \hline
+        \text{Rango} & \mathbb{R} \\
+        \hline
+        \text{Periodo} & \pi \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 7 -->
+<div class="topic-section">
+    <h2>7. Identidades Trigonométricas</h2>
+
+    <div class="definition-box">
+        <p>
+            Las <strong>identidades trigonométricas</strong> son igualdades que se cumplen para los valores
+            permitidos de la variable. Sirven para simplificar expresiones, demostrar equivalencias
+            y resolver ecuaciones trigonométricas.
+        </p>
+
+        <p>
+            Una identidad no se resuelve como una ecuación común; se transforma una expresión hasta obtener
+            otra equivalente.
+        </p>
+    </div>
+
+    <h3>7.1 Identidades recíprocas</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Identidad} & \textbf{Significado} \\
+        \hline
+        \csc(x)=\frac{1}{\sin(x)} & \text{La cosecante es el recíproco del seno} \\
+        \hline
+        \sec(x)=\frac{1}{\cos(x)} & \text{La secante es el recíproco del coseno} \\
+        \hline
+        \cot(x)=\frac{1}{\tan(x)} & \text{La cotangente es el recíproco de la tangente} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <h3>7.2 Identidades de cociente</h3>
+
+    <div class="math-expression">
+        \[
+        \tan(x)=\frac{\sin(x)}{\cos(x)}
+        \]
+    </div>
+
+    <div class="math-expression">
+        \[
+        \cot(x)=\frac{\cos(x)}{\sin(x)}
+        \]
+    </div>
+
+    <h3>7.3 Identidades pitagóricas</h3>
+
+    <div class="definition-box">
+        <p>
+            Las identidades pitagóricas son unas de las más importantes porque se derivan del teorema
+            de Pitágoras aplicado a la circunferencia unitaria.
+        </p>
+    </div>
+
+    <div class="math-expression">
+        \[
+        \sin^2(x)+\cos^2(x)=1
+        \]
+    </div>
+
+    <div class="math-expression">
+        \[
+        1+\tan^2(x)=\sec^2(x)
+        \]
+    </div>
+
+    <div class="math-expression">
+        \[
+        1+\cot^2(x)=\csc^2(x)
+        \]
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo de simplificación:</strong></p>
+
+        <p>Simplificar:</p>
+
+        <div class="math-expression">
+            \[
+            1-\cos^2(x)
+            \]
+        </div>
+
+        <p>
+            Usamos la identidad:
+        </p>
+
+        <div class="math-expression">
+            \[
+            \sin^2(x)+\cos^2(x)=1
+            \]
+        </div>
+
+        <p>
+            Si despejamos:
+        </p>
+
+        <div class="math-expression">
+            \[
+            1-\cos^2(x)=\sin^2(x)
+            \]
+        </div>
+    </div>
+
+    <h3>7.4 Identidades de ángulo doble</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Identidad} & \textbf{Fórmula} \\
+        \hline
+        \text{Seno del ángulo doble} & \sin(2x)=2\sin(x)\cos(x) \\
+        \hline
+        \text{Coseno del ángulo doble} & \cos(2x)=\cos^2(x)-\sin^2(x) \\
+        \hline
+        \text{Tangente del ángulo doble} & \tan(2x)=\frac{2\tan(x)}{1-\tan^2(x)} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <h3>7.5 Tabla general de identidades básicas</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Tipo} & \textbf{Identidades} \\
+        \hline
+        \text{Recíprocas} & 
+        \csc(x)=\frac{1}{\sin(x)},\quad \sec(x)=\frac{1}{\cos(x)},\quad \cot(x)=\frac{1}{\tan(x)} \\
+        \hline
+        \text{Cociente} & 
+        \tan(x)=\frac{\sin(x)}{\cos(x)},\quad \cot(x)=\frac{\cos(x)}{\sin(x)} \\
+        \hline
+        \text{Pitagóricas} & 
+        \sin^2(x)+\cos^2(x)=1,\quad 1+\tan^2(x)=\sec^2(x),\quad 1+\cot^2(x)=\csc^2(x) \\
+        \hline
+        \text{Ángulo doble} & 
+        \sin(2x)=2\sin(x)\cos(x),\quad \cos(2x)=\cos^2(x)-\sin^2(x) \\
+        \hline
+        \end{array}
+        \]
+    </div>
+</div>
+
+
+<!-- SECCIÓN 8 -->
+<div class="topic-section">
+    <h2>8. Ecuaciones Trigonométricas</h2>
+
+    <div class="definition-box">
+        <p>
+            Una <strong>ecuación trigonométrica</strong> es una igualdad donde la variable aparece dentro
+            de una función trigonométrica, como seno, coseno o tangente.
+        </p>
+
+        <div class="math-expression">
+            \[
+            \sin(x)=\frac{1}{2}
+            \]
+        </div>
+
+        <p>
+            Resolver una ecuación trigonométrica significa encontrar los valores del ángulo que hacen verdadera
+            la igualdad. Como las funciones trigonométricas son periódicas, algunas ecuaciones tienen varias soluciones.
+        </p>
+    </div>
+
+    <h3>8.1 Ecuaciones básicas con seno</h3>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <p>Resolver:</p>
+
+        <div class="math-expression">
+            \[
+            \sin(x)=\frac{1}{2}
+            \]
+        </div>
+
+        <p>
+            Sabemos que el seno vale \(\frac{1}{2}\) en:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x=\frac{\pi}{6},\quad x=\frac{5\pi}{6}
+            \]
+        </div>
+
+        <p>
+            En grados:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x=30^\circ,\quad x=150^\circ
+            \]
+        </div>
+    </div>
+
+    <h3>8.2 Ecuaciones básicas con coseno</h3>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <p>Resolver:</p>
+
+        <div class="math-expression">
+            \[
+            \cos(x)=0
+            \]
+        </div>
+
+        <p>
+            El coseno vale \(0\) en:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x=\frac{\pi}{2},\quad x=\frac{3\pi}{2}
+            \]
+        </div>
+
+        <p>
+            En grados:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x=90^\circ,\quad x=270^\circ
+            \]
+        </div>
+    </div>
+
+    <h3>8.3 Ecuaciones básicas con tangente</h3>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <p>Resolver:</p>
+
+        <div class="math-expression">
+            \[
+            \tan(x)=1
+            \]
+        </div>
+
+        <p>
+            La tangente vale \(1\) cuando:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x=\frac{\pi}{4}
+            \]
+        </div>
+
+        <p>
+            Como la tangente tiene periodo \(\pi\), su solución general es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x=\frac{\pi}{4}+k\pi,\quad k\in\mathbb{Z}
+            \]
+        </div>
+    </div>
+
+    <h3>8.4 Ecuaciones usando identidades</h3>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <p>Resolver:</p>
+
+        <div class="math-expression">
+            \[
+            2\sin^2(x)-1=0
+            \]
+        </div>
+
+        <p>
+            Primero despejamos:
+        </p>
+
+        <div class="math-expression">
+            \[
+            2\sin^2(x)=1
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            \sin^2(x)=\frac{1}{2}
+            \]
+        </div>
+
+        <p>
+            Aplicamos raíz cuadrada:
+        </p>
+
+        <div class="math-expression">
+            \[
+            \sin(x)=\pm \frac{\sqrt{2}}{2}
+            \]
+        </div>
+
+        <p>
+            En el intervalo \(0 \leq x < 2\pi\), las soluciones son:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x=\frac{\pi}{4},\quad \frac{3\pi}{4},\quad \frac{5\pi}{4},\quad \frac{7\pi}{4}
+            \]
+        </div>
+    </div>
+
+    <h3>8.5 Pasos para resolver ecuaciones trigonométricas</h3>
+
+    <div class="definition-box">
+        <ol class="step-list">
+            <li>Identifica qué función trigonométrica aparece: seno, coseno, tangente u otra.</li>
+            <li>Despeja la función trigonométrica si es necesario.</li>
+            <li>Usa la tabla de ángulos notables para buscar soluciones conocidas.</li>
+            <li>Ten en cuenta el cuadrante donde la función es positiva o negativa.</li>
+            <li>Si se pide solución general, agrega el periodo correspondiente.</li>
+            <li>Comprueba las soluciones reemplazándolas en la ecuación original.</li>
+        </ol>
+    </div>
+</div>
+
+
+<!-- SECCIÓN 9 -->
+<div class="topic-section">
+    <h2>9. Transformaciones de Funciones Trigonométricas</h2>
+
+    <div class="definition-box">
+        <p>
+            Las funciones trigonométricas pueden modificarse mediante cambios en su amplitud,
+            periodo, desplazamiento horizontal y desplazamiento vertical.
+        </p>
+
+        <div class="math-expression">
+            \[
+            y = A\sin(Bx)
+            \]
+        </div>
+
+        <p>
+            En esta expresión, \(A\) modifica la amplitud y \(B\) modifica el periodo.
+        </p>
+    </div>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Elemento} & \textbf{Efecto} & \textbf{Ejemplo} \\
+        \hline
+        A & \text{Cambia la amplitud} & y=3\sin(x) \\
+        \hline
+        B & \text{Cambia el periodo} & y=\sin(2x) \\
+        \hline
+        +D & \text{Desplaza la gráfica hacia arriba} & y=\sin(x)+2 \\
+        \hline
+        -D & \text{Desplaza la gráfica hacia abajo} & y=\sin(x)-2 \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <p>Modifica la amplitud:</p>
+
+    <input type="range" id="amplitud" min="1" max="5" value="1">
+
+    <canvas id="transformChart"></canvas>
+</div>
+
+
+<!-- SECCIÓN 10 -->
+<div class="topic-section">
+    <h2>10. Ejercicios de práctica</h2>
+
+    <div class="practice-card">
+        <h3>Resuelve en tu cuaderno</h3>
+
+        <p><strong>1.</strong> Calcula \(\sin(\theta)\), \(\cos(\theta)\) y \(\tan(\theta)\) si el cateto opuesto mide \(6\), el cateto adyacente mide \(8\) y la hipotenusa mide \(10\).</p>
+
+        <p><strong>2.</strong> Convierte \(120^\circ\) a radianes.</p>
+
+        <p><strong>3.</strong> Convierte \(\frac{5\pi}{6}\) a grados.</p>
+
+        <p><strong>4.</strong> Simplifica la expresión:</p>
+        <div class="math-expression">
+            \[
+            1-\sin^2(x)
+            \]
+        </div>
+
+        <p><strong>5.</strong> Resuelve en el intervalo \(0 \leq x < 2\pi\):</p>
+        <div class="math-expression">
+            \[
+            \cos(x)=\frac{1}{2}
+            \]
+        </div>
+
+        <p><strong>6.</strong> Resuelve:</p>
+        <div class="math-expression">
+            \[
+            \tan(x)=\sqrt{3}
+            \]
+        </div>
+    </div>
+</div>
+
+
+<!-- SECCIÓN 11 -->
+<div class="topic-section">
+    <h2>11. Ejercicios Interactivos</h2>
+
+    <div class="exercise-box">
+        <h4 id="pregunta"></h4>
+
+        <div id="opciones" class="options"></div>
+
+        <button id="verificar" class="exercise-button">
+            Verificar respuesta
+        </button>
+
+        <div id="feedback" class="feedback"></div>
+    </div>
+</div>
+
+
+<script>
+
+let preguntas = [
+{
+    pregunta: "\\( \\sin(\\frac{\\pi}{2}) = ? \\)",
+    opciones: ["0", "1", "-1", "1/2"],
+    correcta: 1
+},
+{
+    pregunta: "\\( \\cos(0) = ? \\)",
+    opciones: ["0", "1", "-1", "1/2"],
+    correcta: 1
+},
+{
+    pregunta: "\\( \\tan(\\frac{\\pi}{4}) = ? \\)",
+    opciones: ["0", "1", "-1", "2"],
+    correcta: 1
+},
+{
+    pregunta: "¿Cuál es el periodo de \\(\\sin(x)\\)?",
+    opciones: ["\\(\\pi\\)", "\\(2\\pi\\)", "\\(1\\)", "\\(4\\pi\\)"],
+    correcta: 1
+},
+{
+    pregunta: "¿Cuál es la amplitud de \\(3\\sin(x)\\)?",
+    opciones: ["1", "2", "3", "0"],
+    correcta: 2
+}
+];
+
+let preguntaActual = 0;
+let seleccion = null;
+
+function cargarPregunta() {
+    let p = preguntas[preguntaActual];
+
+    document.getElementById("pregunta").innerHTML = p.pregunta;
+
+    let opcionesHTML = "";
+    p.opciones.forEach((op, i) => {
+        opcionesHTML += `<div class="option" data-id="${i}">${op}</div>`;
+    });
+
+    document.getElementById("opciones").innerHTML = opcionesHTML;
+
+    // activar MathJax
+    if (window.MathJax) MathJax.typeset();
+
+    // eventos
+    document.querySelectorAll(".option").forEach(op => {
+        op.addEventListener("click", function() {
+            document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+            this.classList.add("selected");
+            seleccion = this.getAttribute("data-id");
+        });
+    });
+}
+
+// verificar respuesta
+document.getElementById("verificar").addEventListener("click", () => {
+    let feedback = document.getElementById("feedback");
+
+    if (seleccion === null) {
+        feedback.innerHTML = "Selecciona una opción.";
+        feedback.className = "feedback incorrect";
+        return;
+    }
+
+    if (seleccion == preguntas[preguntaActual].correcta) {
+        feedback.innerHTML = "Correcto";
+        feedback.className = "feedback correct";
+    } else {
+        feedback.innerHTML = "Incorrecto";
+        feedback.className = "feedback incorrect";
+    }
+
+    // siguiente pregunta automática
+    setTimeout(() => {
+        preguntaActual = (preguntaActual + 1) % preguntas.length;
+        seleccion = null;
+        feedback.innerHTML = "";
+        cargarPregunta();
+    }, 1500);
+});
+
+// iniciar
+cargarPregunta();
+
+</script>
+
+
+
+
+
+
+
+
+
+
+<footer class="module-footer">
+<div class="container">
+<p>Módulo de Trigonometría</p>
+</div>
+</footer>
+
+<script>
+
+// GENERAR DATOS
+function generarDatos(func) {
+    let x = [];
+    let y = [];
+
+    for (let i = -2*Math.PI; i <= 2*Math.PI; i += 0.1) {
+        x.push(i.toFixed(2));
+        y.push(func(i));
+    }
+
+    return {x, y};
+}
+
+// SENO
+let senoData = generarDatos(Math.sin);
+new Chart(document.getElementById("senoChart"), {
+    type: "line",
+    data: {
+        labels: senoData.x,
+        datasets: [{label: "sin(x)", data: senoData.y}]
+    }
+});
+
+// COSENO
+let cosData = generarDatos(Math.cos);
+new Chart(document.getElementById("cosenoChart"), {
+    type: "line",
+    data: {
+        labels: cosData.x,
+        datasets: [{label: "cos(x)", data: cosData.y}]
+    }
+});
+
+// TANGENTE (limitada para evitar infinito)
+let tanX = [];
+let tanY = [];
+
+for (let i = -Math.PI; i <= Math.PI; i += 0.1) {
+    if (Math.abs(Math.cos(i)) > 0.1) {
+        tanX.push(i.toFixed(2));
+        tanY.push(Math.tan(i));
+    }
+}
+
+new Chart(document.getElementById("tangenteChart"), {
+    type: "line",
+    data: {
+        labels: tanX,
+        datasets: [{label: "tan(x)", data: tanY}]
+    }
+});
+
+// TRANSFORMACIÓN
+let amplitud = 1;
+
+let transformChart = new Chart(document.getElementById("transformChart"), {
+    type: "line",
+    data: {
+        labels: senoData.x,
+        datasets: [{
+            label: "A·sin(x)",
+            data: senoData.y
+        }]
+    }
+});
+
+document.getElementById("amplitud").addEventListener("input", function() {
+    amplitud = this.value;
+
+    let nuevaY = senoData.x.map(x => amplitud * Math.sin(x));
+
+    transformChart.data.datasets[0].data = nuevaY;
+    transformChart.update();
+});
+
+</script>
+
+</body>
+</html>

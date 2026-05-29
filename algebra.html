@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Álgebra Elemental</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script id="MathJax-script" async 
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <style>
+        .example-box {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+    </style>
+
+
+    <section class="hero">
+        <div class="container">
+            <h1>Módulo: Álgebra Elemental</h1>
+            <p>
+                Introducción al lenguaje algebraico, manipulación de expresiones, 
+                ecuaciones y factorización.
+            </p>
+        </div>
+    </section>
+
+
+<section class="interactive-section">
+<div class="container">
+
+<!-- SECCIÓN 1 -->
+<div class="topic-section">
+    <h2>1. Expresiones Algebraicas y Polinomios</h2>
+
+    <div class="definition-box">
+        <p>
+            Una <strong>expresión algebraica</strong> es una combinación de números, letras y operaciones.
+            Las letras reciben el nombre de <strong>variables</strong>, porque pueden representar diferentes valores.
+        </p>
+
+        <div class="math-expression">
+            \[
+            3x^2 - 5x + 2
+            \]
+        </div>
+
+        <p>
+            Cuando una expresión algebraica está formada por sumas o restas de términos con variables
+            elevadas a exponentes enteros no negativos, se puede llamar <strong>polinomio</strong>.
+        </p>
+    </div>
+
+    <div class="definition-box">
+        <p>
+            En un polinomio podemos identificar varios elementos importantes:
+        </p>
+
+        <ul class="clean-list">
+            <li><strong>Término:</strong> cada parte separada por los signos \(+\) o \(-\).</li>
+            <li><strong>Coeficiente:</strong> número que acompaña a la variable.</li>
+            <li><strong>Variable:</strong> letra que representa un valor desconocido o cambiante.</li>
+            <li><strong>Exponente:</strong> número que indica la potencia de la variable.</li>
+            <li><strong>Grado del polinomio:</strong> mayor exponente o mayor suma de exponentes en un término.</li>
+            <li><strong>Término principal:</strong> término que tiene el mayor grado.</li>
+            <li><strong>Coeficiente principal:</strong> coeficiente del término principal.</li>
+        </ul>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo inicial:</strong></p>
+
+        <div class="math-expression">
+            \[
+            2x^5 - 3x^2 + 6x - 9
+            \]
+        </div>
+
+        <p>
+            Este polinomio tiene <strong>4 términos</strong>. El término de mayor grado es
+            \(2x^5\), por eso el grado del polinomio es <strong>5</strong> y su coeficiente
+            principal es <strong>2</strong>.
+        </p>
+    </div>
+
+    <h3>1.1 Elementos de un polinomio</h3>
+
+    <div class="math-expression">
+        \[
+        \begin{array}{|c|c|c|c|c|}
+        \hline
+        \textbf{Polinomio} & \textbf{Número de términos} & \textbf{Grado del polinomio} & \textbf{Término principal} & \textbf{Coeficiente principal} \\
+        \hline
+        2x^5 - 3x^2 + 6x - 9 & 4 & 5 \text{ de } 2x^5 & 2x^5 & 2 \\
+        \hline
+        8x^2y^4 - 6xy^3 + 3xy^2z^4 & 3 & 7 \text{ de } 3xy^2z^4 & 3xy^2z^4 & 3 \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <div class="definition-box">
+        <p>
+            Para hallar el <strong>grado de un término</strong>, se suman los exponentes de sus variables.
+            Por ejemplo, en el término \(3xy^2z^4\), los exponentes son:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^1y^2z^4
+            \]
+        </div>
+
+        <p>
+            Entonces, el grado del término es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            1 + 2 + 4 = 7
+            \]
+        </div>
+    </div>
+
+    <h3>1.2 Clasificación de polinomios según el número de términos</h3>
+
+    <p>
+        Los polinomios también se pueden clasificar según la cantidad de términos que tienen.
+        Esta clasificación permite reconocer rápidamente si una expresión es un monomio,
+        un binomio o un trinomio.
+    </p>
+
+    <div class="math-expression">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Tipo de polinomio} & \textbf{Descripción} & \textbf{Ejemplos} \\
+        \hline
+        \text{Monomio} & \text{Un polinomio con un término} & 4x^2,\; 6x^2y,\; 3,\; -2xyz^5,\; 7 \\
+        \hline
+        \text{Binomio} & \text{Un polinomio con dos términos} & x^2 + 1,\; 2x^2 - y,\; 6x^3 - 5y^2 \\
+        \hline
+        \text{Trinomio} & \text{Un polinomio con tres términos} & x^3 + 6x - 8,\; x^2y - 9x + y^2 \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <div class="definition-box">
+        <p><strong>Ejemplos explicados:</strong></p>
+
+        <p>
+            El polinomio \(7x^3\) es un <strong>monomio</strong>, porque tiene un solo término.
+        </p>
+
+        <div class="math-expression">
+            \[
+            7x^3
+            \]
+        </div>
+
+        <p>
+            El polinomio \(x^2 + 5\) es un <strong>binomio</strong>, porque tiene dos términos:
+            \(x^2\) y \(5\).
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 5
+            \]
+        </div>
+
+        <p>
+            El polinomio \(x^2 - 3x + 2\) es un <strong>trinomio</strong>, porque tiene tres términos:
+            \(x^2\), \(-3x\) y \(2\).
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 3x + 2
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p>
+            En resumen, para analizar un polinomio puedes seguir estos pasos:
+        </p>
+
+        <ol class="step-list">
+            <li>Identifica los términos separados por signos \(+\) o \(-\).</li>
+            <li>Cuenta cuántos términos tiene.</li>
+            <li>Reconoce el término con mayor grado.</li>
+            <li>Determina el grado del polinomio.</li>
+            <li>Identifica el coeficiente principal.</li>
+            <li>Clasifica el polinomio como monomio, binomio, trinomio o polinomio de más términos.</li>
+        </ol>
+    </div>
+
+
+    <div class="example-box">
+        <p><strong>Video explicativo:</strong></p>
+        <video controls width="100%">
+                <source src="videos/poliniomio.mkv" type="video/mp4">
+                    Tu navegador no soporta la etiqueta de video.
+        </video>    
+    </div>
+
+</div>
+
+
+
+
+
+
+<!-- SECCIÓN 2 -->
+<div class="topic-section">
+    <h2>2. Operaciones con Polinomios</h2>
+
+    <div class="definition-box">
+        <p>
+            Las <strong>operaciones con polinomios</strong> permiten combinar expresiones algebraicas
+            mediante suma, resta, multiplicación y división. Para resolverlas correctamente, es importante
+            identificar los <strong>términos semejantes</strong>, es decir, aquellos que tienen la misma variable
+            elevada al mismo exponente.
+        </p>
+
+        <div class="math-expression">
+            \[
+            3x^2 \text{ y } 5x^2 \text{ son términos semejantes}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            4x \text{ y } 4x^2 \text{ no son términos semejantes}
+            \]
+        </div>
+    </div>
+
+    <h3>2.1 Suma y resta de polinomios</h3>
+
+    <div class="definition-box">
+        <p>
+            Para sumar o restar polinomios, se agrupan los términos semejantes y luego se suman
+            o restan sus coeficientes. Las variables y los exponentes se conservan.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo de suma:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (2x^2 + 3x) + (x^2 - x)
+            \]
+        </div>
+
+        <p>Agrupamos términos semejantes:</p>
+
+        <div class="math-expression">
+            \[
+            2x^2 + x^2 + 3x - x
+            \]
+        </div>
+
+        <p>Sumamos los coeficientes:</p>
+
+        <div class="math-expression">
+            \[
+            3x^2 + 2x
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo de resta:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (5x^2 + 4x - 3) - (2x^2 - x + 1)
+            \]
+        </div>
+
+        <p>
+            Primero cambiamos los signos del segundo polinomio porque está después del signo menos:
+        </p>
+
+        <div class="math-expression">
+            \[
+            5x^2 + 4x - 3 - 2x^2 + x - 1
+            \]
+        </div>
+
+        <p>Agrupamos y resolvemos:</p>
+
+        <div class="math-expression">
+            \[
+            3x^2 + 5x - 4
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Video explicativo:</strong></p>
+        <video controls width="100%">
+            <source src="videos/suma_resta_algebra.mkv" type="video/mp4">
+            Tu navegador no soporta la etiqueta de video.
+        </video>    
+    </div>
+
+
+    <h3>2.2 Multiplicación de polinomios</h3>
+
+    <div class="definition-box">
+        <p>
+            Para multiplicar polinomios, cada término del primer polinomio debe multiplicarse
+            por cada término del segundo. Luego, si aparecen términos semejantes, se reducen.
+        </p>
+
+        <p>
+            Recuerda que al multiplicar potencias con la misma base, se suman los exponentes.
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^a \cdot x^b = x^{a+b}
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (x + 2)(x + 3)
+            \]
+        </div>
+
+        <p>Multiplicamos cada término:</p>
+
+        <div class="math-expression">
+            \[
+            x(x) + x(3) + 2(x) + 2(3)
+            \]
+        </div>
+
+        <p>Resolvemos:</p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 3x + 2x + 6
+            \]
+        </div>
+
+        <p>Reducimos términos semejantes:</p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 5x + 6
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Otro ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            2x(3x^2 - 4x + 5)
+            \]
+        </div>
+
+        <p>Multiplicamos \(2x\) por cada término del polinomio:</p>
+
+        <div class="math-expression">
+            \[
+            2x(3x^2) - 2x(4x) + 2x(5)
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            6x^3 - 8x^2 + 10x
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Video explicativo:</strong></p>
+        <video controls width="100%">
+            <source src="videos/mul_algebra.mkv" type="video/mp4">
+            Tu navegador no soporta la etiqueta de video.
+        </video>    
+    </div>
+
+
+    <h3>2.3 División de polinomios</h3>
+
+    <div class="definition-box">
+        <p>
+            La <strong>división de polinomios</strong> permite repartir una expresión algebraica entre otra.
+            En los casos más sencillos, se divide cada término del polinomio entre el monomio indicado.
+        </p>
+
+        <p>
+            Recuerda que al dividir potencias con la misma base, se restan los exponentes.
+        </p>
+
+        <div class="math-expression">
+            \[
+            \frac{x^a}{x^b} = x^{a-b}, \quad x \neq 0
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo de división entre monomio:</strong></p>
+
+        <div class="math-expression">
+            \[
+            \frac{6x^3 - 9x^2 + 12x}{3x}
+            \]
+        </div>
+
+        <p>Dividimos cada término entre \(3x\):</p>
+
+        <div class="math-expression">
+            \[
+            \frac{6x^3}{3x} - \frac{9x^2}{3x} + \frac{12x}{3x}
+            \]
+        </div>
+
+        <p>Resolvemos cada división:</p>
+
+        <div class="math-expression">
+            \[
+            2x^2 - 3x + 4
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo sencillo de división exacta:</strong></p>
+
+        <div class="math-expression">
+            \[
+            \frac{x^2 + 5x + 6}{x + 2}
+            \]
+        </div>
+
+        <p>
+            Como \(x^2 + 5x + 6\) puede escribirse como \((x + 2)(x + 3)\), entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            \frac{(x + 2)(x + 3)}{x + 2} = x + 3
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Video explicativo:</strong></p>
+        <video controls width="100%">
+            <source src="videos/div_algebra.mkv" type="video/mp4">
+            Tu navegador no soporta la etiqueta de video.
+        </video>    
+    </div>
+
+    <div class="definition-box">
+        <p>
+            En resumen, para operar polinomios debes tener presente lo siguiente:
+        </p>
+
+        <ol class="step-list">
+            <li>En suma y resta, agrupa términos semejantes.</li>
+            <li>En multiplicación, distribuye cada término y luego reduce términos semejantes.</li>
+            <li>En división, divide cada término cuando el divisor sea un monomio.</li>
+            <li>Revisa los signos con cuidado, especialmente en la resta y la multiplicación.</li>
+            <li>Verifica que los exponentes se sumen al multiplicar y se resten al dividir potencias de la misma base.</li>
+        </ol>
+    </div>
+</div>
+
+
+
+
+
+<!-- SECCIÓN 3 -->
+<div class="topic-section">
+    <h2>3. Productos Notables</h2>
+
+    <div class="definition-box">
+        <p>
+            Los <strong>productos notables</strong> son multiplicaciones algebraicas que aparecen con mucha frecuencia
+            y que se pueden resolver usando reglas especiales. Estas reglas permiten simplificar el proceso,
+            evitar multiplicaciones largas y reconocer patrones importantes dentro del álgebra.
+        </p>
+
+        <p>
+            Son muy útiles para resolver ejercicios de factorización, ecuaciones, simplificación de expresiones
+            y problemas más avanzados de matemáticas.
+        </p>
+    </div>
+
+    <h3>3.1 Cuadrado de una suma</h3>
+
+    <div class="definition-box">
+        <p>
+            El cuadrado de una suma se obtiene elevando al cuadrado el primer término, sumando el doble producto
+            del primero por el segundo y sumando el cuadrado del segundo término.
+        </p>
+
+        <div class="math-expression">
+            \[
+            (a + b)^2 = a^2 + 2ab + b^2
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (x + 3)^2 = x^2 + 2(x)(3) + 3^2
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            (x + 3)^2 = x^2 + 6x + 9
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.2 Cuadrado de una diferencia</h3>
+
+    <div class="definition-box">
+        <p>
+            El cuadrado de una diferencia se obtiene elevando al cuadrado el primer término, restando el doble
+            producto del primero por el segundo y sumando el cuadrado del segundo término.
+        </p>
+
+        <div class="math-expression">
+            \[
+            (a - b)^2 = a^2 - 2ab + b^2
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (x - 4)^2 = x^2 - 2(x)(4) + 4^2
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            (x - 4)^2 = x^2 - 8x + 16
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.3 Suma por diferencia</h3>
+
+    <div class="definition-box">
+        <p>
+            La suma por diferencia ocurre cuando se multiplican dos binomios iguales, pero con signos contrarios.
+            El resultado es el cuadrado del primer término menos el cuadrado del segundo término.
+        </p>
+
+        <div class="math-expression">
+            \[
+            (a + b)(a - b) = a^2 - b^2
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (x + 5)(x - 5) = x^2 - 5^2
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            (x + 5)(x - 5) = x^2 - 25
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.4 Producto de binomios con término común</h3>
+
+    <div class="definition-box">
+        <p>
+            Este producto aparece cuando dos binomios tienen un término igual. Para resolverlo, se eleva
+            al cuadrado el término común, se suma el producto del término común por la suma de los otros dos
+            términos, y finalmente se multiplica el segundo término de cada binomio.
+        </p>
+
+        <div class="math-expression">
+            \[
+            (x + a)(x + b) = x^2 + (a + b)x + ab
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (x + 2)(x + 5) = x^2 + (2 + 5)x + (2)(5)
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            (x + 2)(x + 5) = x^2 + 7x + 10
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.5 Cubo de una suma</h3>
+
+    <div class="definition-box">
+        <p>
+            El cubo de una suma se obtiene elevando al cubo el primer término, sumando el triple producto
+            del cuadrado del primero por el segundo, sumando el triple producto del primero por el cuadrado
+            del segundo, y finalmente sumando el cubo del segundo término.
+        </p>
+
+        <div class="math-expression">
+            \[
+            (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (x + 2)^3 = x^3 + 3x^2(2) + 3x(2^2) + 2^3
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            (x + 2)^3 = x^3 + 6x^2 + 12x + 8
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.6 Cubo de una diferencia</h3>
+
+    <div class="definition-box">
+        <p>
+            El cubo de una diferencia se obtiene elevando al cubo el primer término, restando el triple producto
+            del cuadrado del primero por el segundo, sumando el triple producto del primero por el cuadrado
+            del segundo, y restando el cubo del segundo término.
+        </p>
+
+        <div class="math-expression">
+            \[
+            (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            (x - 3)^3 = x^3 - 3x^2(3) + 3x(3^2) - 3^3
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            (x - 3)^3 = x^3 - 9x^2 + 27x - 27
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.7 Suma de cubos</h3>
+
+    <div class="definition-box">
+        <p>
+            La suma de cubos permite descomponer una expresión donde dos términos elevados al cubo están sumando.
+        </p>
+
+        <div class="math-expression">
+            \[
+            a^3 + b^3 = (a + b)(a^2 - ab + b^2)
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^3 + 8 = x^3 + 2^3
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x^3 + 8 = (x + 2)(x^2 - 2x + 4)
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.8 Diferencia de cubos</h3>
+
+    <div class="definition-box">
+        <p>
+            La diferencia de cubos permite descomponer una expresión donde dos términos elevados al cubo están restando.
+        </p>
+
+        <div class="math-expression">
+            \[
+            a^3 - b^3 = (a - b)(a^2 + ab + b^2)
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^3 - 27 = x^3 - 3^3
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x^3 - 27 = (x - 3)(x^2 + 3x + 9)
+            \]
+        </div>
+    </div>
+
+
+    <h3>3.9 Resumen de productos notables</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|}
+        \hline
+        \textbf{Producto notable} & \textbf{Fórmula} \\
+        \hline
+        \text{Cuadrado de una suma} & (a + b)^2 = a^2 + 2ab + b^2 \\
+        \hline
+        \text{Cuadrado de una diferencia} & (a - b)^2 = a^2 - 2ab + b^2 \\
+        \hline
+        \text{Suma por diferencia} & (a + b)(a - b) = a^2 - b^2 \\
+        \hline
+        \text{Binomios con término común} & (x + a)(x + b) = x^2 + (a + b)x + ab \\
+        \hline
+        \text{Cubo de una suma} & (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 \\
+        \hline
+        \text{Cubo de una diferencia} & (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3 \\
+        \hline
+        \text{Suma de cubos} & a^3 + b^3 = (a + b)(a^2 - ab + b^2) \\
+        \hline
+        \text{Diferencia de cubos} & a^3 - b^3 = (a - b)(a^2 + ab + b^2) \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <div class="definition-box">
+        <p>
+            En resumen, los productos notables funcionan como fórmulas rápidas. Para aplicarlos correctamente,
+            primero debes reconocer qué forma tiene la expresión y luego reemplazar los valores en la fórmula
+            correspondiente.
+        </p>
+
+        <ol class="step-list">
+            <li>Observa si la expresión tiene suma, resta, potencia o multiplicación de binomios.</li>
+            <li>Identifica cuál producto notable corresponde.</li>
+            <li>Ubica el primer término y el segundo término.</li>
+            <li>Reemplaza en la fórmula.</li>
+            <li>Simplifica el resultado final.</li>
+        </ol>
+    </div>
+</div>
+
+
+
+
+<!-- SECCIÓN 4 -->
+<!-- SECCIÓN 4 -->
+<div class="topic-section">
+    <h2>4. Factorización</h2>
+
+    <div class="definition-box">
+        <p>
+            La <strong>factorización</strong> consiste en transformar una expresión algebraica
+            en una multiplicación de factores. Es decir, se busca escribir un polinomio como
+            el producto de expresiones más simples.
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 5x + 6 = (x + 2)(x + 3)
+            \]
+        </div>
+
+        <p>
+            Factorizar es importante porque permite simplificar expresiones, resolver ecuaciones
+            y reconocer patrones algebraicos con mayor facilidad.
+        </p>
+    </div>
+
+    <div class="definition-box">
+        <p>
+            Para factorizar, primero se debe observar la forma de la expresión y reconocer
+            qué caso de factorización se puede aplicar.
+        </p>
+
+        <ol class="step-list">
+            <li>Revisa si todos los términos tienen un factor común.</li>
+            <li>Observa si hay dos términos, tres términos o más términos.</li>
+            <li>Identifica si aparecen cuadrados perfectos o cubos perfectos.</li>
+            <li>Relaciona la expresión con algún producto notable.</li>
+            <li>Comprueba el resultado multiplicando los factores obtenidos.</li>
+        </ol>
+    </div>
+
+
+    <h3>4.1 Factor común</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando todos los términos de la expresión tienen un número, una variable
+            o una combinación de ambos en común. Ese factor común se extrae y lo que queda
+            se escribe dentro de un paréntesis.
+        </p>
+
+        <p><strong>Idea clave:</strong> busca qué número o letra se repite en todos los términos.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            6x^2 + 3x
+            \]
+        </div>
+
+        <p>
+            Ambos términos tienen como factor común a \(3x\). Entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            6x^2 + 3x = 3x(2x + 1)
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.2 Factor común por agrupación</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando una expresión tiene cuatro o más términos y no hay un factor común
+            para todos, pero sí se pueden agrupar términos que tengan factores comunes entre sí.
+        </p>
+
+        <p><strong>Idea clave:</strong> agrupa los términos de manera que aparezca un mismo paréntesis.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            ax + ay + bx + by
+            \]
+        </div>
+
+        <p>Agrupamos:</p>
+
+        <div class="math-expression">
+            \[
+            (ax + ay) + (bx + by)
+            \]
+        </div>
+
+        <p>Sacamos factor común en cada grupo:</p>
+
+        <div class="math-expression">
+            \[
+            a(x + y) + b(x + y)
+            \]
+        </div>
+
+        <p>Como aparece el mismo paréntesis, factorizamos:</p>
+
+        <div class="math-expression">
+            \[
+            ax + ay + bx + by = (x + y)(a + b)
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.3 Diferencia de cuadrados</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando hay dos términos separados por una resta y ambos son cuadrados perfectos.
+            Su forma general es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            a^2 - b^2 = (a - b)(a + b)
+            \]
+        </div>
+
+        <p><strong>Idea clave:</strong> debe haber una resta entre dos cuadrados perfectos.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 9
+            \]
+        </div>
+
+        <p>
+            Como \(x^2\) es el cuadrado de \(x\) y \(9\) es el cuadrado de \(3\), entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 9 = (x - 3)(x + 3)
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.4 Trinomio cuadrado perfecto</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando un trinomio proviene del cuadrado de una suma o del cuadrado de una diferencia.
+            Tiene tres términos: dos cuadrados perfectos y un término central que corresponde al doble
+            producto de las raíces.
+        </p>
+
+        <div class="math-expression">
+            \[
+            a^2 + 2ab + b^2 = (a + b)^2
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            a^2 - 2ab + b^2 = (a - b)^2
+            \]
+        </div>
+
+        <p><strong>Idea clave:</strong> revisa si el primer y tercer término son cuadrados perfectos.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo con suma:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 6x + 9
+            \]
+        </div>
+
+        <p>
+            \(x^2\) es el cuadrado de \(x\), \(9\) es el cuadrado de \(3\), y \(6x\)
+            es el doble producto de \(x\) y \(3\).
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 6x + 9 = (x + 3)^2
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo con resta:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 10x + 25
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x^2 - 10x + 25 = (x - 5)^2
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.5 Trinomio de la forma \(x^2 + bx + c\)</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando el trinomio tiene la forma \(x^2 + bx + c\), es decir,
+            cuando el coeficiente de \(x^2\) es 1.
+        </p>
+
+        <p>
+            Para factorizarlo, se buscan dos números que multiplicados den \(c\)
+            y sumados den \(b\).
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 + bx + c = (x + m)(x + n)
+            \]
+        </div>
+
+        <p><strong>Idea clave:</strong> busca dos números que sumen el término central y multipliquen el término independiente.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 5x + 6
+            \]
+        </div>
+
+        <p>
+            Buscamos dos números que multiplicados den \(6\) y sumados den \(5\):
+        </p>
+
+        <div class="math-expression">
+            \[
+            2 \times 3 = 6, \quad 2 + 3 = 5
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x^2 + 5x + 6 = (x + 2)(x + 3)
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.6 Trinomio de la forma \(ax^2 + bx + c\)</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando el coeficiente de \(x^2\) es diferente de 1. En este caso,
+            se puede utilizar el método de descomposición del término central.
+        </p>
+
+        <p>
+            Para hacerlo, se multiplican \(a\) y \(c\), y luego se buscan dos números
+            que multiplicados den ese resultado y sumados den \(b\).
+        </p>
+
+        <p><strong>Idea clave:</strong> descompón el término central para poder factorizar por agrupación.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            2x^2 + 7x + 3
+            \]
+        </div>
+
+        <p>
+            Multiplicamos \(a \cdot c\):
+        </p>
+
+        <div class="math-expression">
+            \[
+            2 \cdot 3 = 6
+            \]
+        </div>
+
+        <p>
+            Buscamos dos números que multiplicados den \(6\) y sumados den \(7\):
+        </p>
+
+        <div class="math-expression">
+            \[
+            6 \text{ y } 1
+            \]
+        </div>
+
+        <p>
+            Reescribimos el término central:
+        </p>
+
+        <div class="math-expression">
+            \[
+            2x^2 + 6x + x + 3
+            \]
+        </div>
+
+        <p>Factorizamos por agrupación:</p>
+
+        <div class="math-expression">
+            \[
+            2x(x + 3) + 1(x + 3)
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            2x^2 + 7x + 3 = (x + 3)(2x + 1)
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.7 Suma de cubos</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando hay dos términos elevados al cubo y separados por una suma.
+        </p>
+
+        <div class="math-expression">
+            \[
+            a^3 + b^3 = (a + b)(a^2 - ab + b^2)
+            \]
+        </div>
+
+        <p><strong>Idea clave:</strong> identifica la raíz cúbica de cada término.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^3 + 8
+            \]
+        </div>
+
+        <p>
+            Como \(x^3\) es el cubo de \(x\) y \(8\) es el cubo de \(2\), entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^3 + 8 = (x + 2)(x^2 - 2x + 4)
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.8 Diferencia de cubos</h3>
+
+    <div class="definition-box">
+        <p>
+            Se usa cuando hay dos términos elevados al cubo y separados por una resta.
+        </p>
+
+        <div class="math-expression">
+            \[
+            a^3 - b^3 = (a - b)(a^2 + ab + b^2)
+            \]
+        </div>
+
+        <p><strong>Idea clave:</strong> identifica la raíz cúbica de cada término y conserva el signo de la diferencia.</p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^3 - 27
+            \]
+        </div>
+
+        <p>
+            Como \(x^3\) es el cubo de \(x\) y \(27\) es el cubo de \(3\), entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^3 - 27 = (x - 3)(x^2 + 3x + 9)
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.9 Factorización usando productos notables</h3>
+
+    <div class="definition-box">
+        <p>
+            Muchos casos de factorización son el proceso contrario a los productos notables.
+            Por eso, si ya reconoces los productos notables, puedes identificar más rápido
+            cómo factorizar una expresión.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 8x + 16
+            \]
+        </div>
+
+        <p>
+            Esta expresión corresponde al resultado de un cuadrado de suma:
+        </p>
+
+        <div class="math-expression">
+            \[
+            (x + 4)^2 = x^2 + 8x + 16
+            \]
+        </div>
+
+        <p>
+            Por eso:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 + 8x + 16 = (x + 4)^2
+            \]
+        </div>
+    </div>
+
+
+    <h3>4.10 Resumen de casos de factorización</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Caso} & \textbf{Forma general} & \textbf{Resultado} \\
+        \hline
+        \text{Factor común} & ab + ac & a(b + c) \\
+        \hline
+        \text{Agrupación} & ax + ay + bx + by & (x + y)(a + b) \\
+        \hline
+        \text{Diferencia de cuadrados} & a^2 - b^2 & (a - b)(a + b) \\
+        \hline
+        \text{Trinomio cuadrado perfecto} & a^2 + 2ab + b^2 & (a + b)^2 \\
+        \hline
+        \text{Trinomio simple} & x^2 + bx + c & (x + m)(x + n) \\
+        \hline
+        \text{Trinomio general} & ax^2 + bx + c & \text{Se factoriza por descomposición} \\
+        \hline
+        \text{Suma de cubos} & a^3 + b^3 & (a + b)(a^2 - ab + b^2) \\
+        \hline
+        \text{Diferencia de cubos} & a^3 - b^3 & (a - b)(a^2 + ab + b^2) \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <div class="definition-box">
+        <p>
+            En resumen, para factorizar correctamente debes observar la estructura de la expresión.
+            No todos los ejercicios se resuelven igual, por eso primero debes identificar el caso
+            y luego aplicar el procedimiento correspondiente.
+        </p>
+
+        <ol class="step-list">
+            <li>Busca primero si existe factor común.</li>
+            <li>Cuenta cuántos términos tiene la expresión.</li>
+            <li>Si tiene dos términos, revisa si es diferencia de cuadrados o suma/diferencia de cubos.</li>
+            <li>Si tiene tres términos, revisa si es trinomio cuadrado perfecto o trinomio de segundo grado.</li>
+            <li>Si tiene cuatro términos, intenta factorizar por agrupación.</li>
+            <li>Comprueba el resultado multiplicando los factores.</li>
+        </ol>
+    </div>
+</div>
+
+
+
+
+
+
+
+<!-- SECCIÓN 5 -->
+<!-- SECCIÓN 5 -->
+<div class="topic-section">
+    <h2>5. Ecuaciones Lineales e Inecuaciones</h2>
+
+    <div class="definition-box">
+        <p>
+            Las <strong>ecuaciones lineales</strong> y las <strong>inecuaciones</strong> son herramientas
+            algebraicas que permiten representar situaciones donde existe una cantidad desconocida.
+            En ambos casos, normalmente usamos una letra, como \(x\), para representar el valor que queremos encontrar.
+        </p>
+
+        <p>
+            La diferencia principal es que una <strong>ecuación</strong> busca un valor que haga verdadera
+            una igualdad, mientras que una <strong>inecuación</strong> busca un conjunto de valores que cumplan
+            una desigualdad.
+        </p>
+    </div>
+
+
+    <h3>5.1 Ecuaciones lineales</h3>
+
+    <div class="definition-box">
+        <p>
+            Una <strong>ecuación lineal</strong> es una igualdad algebraica en la que la variable tiene exponente 1.
+            Su forma general puede escribirse así:
+        </p>
+
+        <div class="math-expression">
+            \[
+            ax + b = c
+            \]
+        </div>
+
+        <p>
+            Donde \(a\), \(b\) y \(c\) son números reales, y \(a \neq 0\).
+        </p>
+
+        <p>
+            Resolver una ecuación significa encontrar el valor de la variable que hace verdadera la igualdad.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 1:</strong></p>
+
+        <p><strong>Resolver:</strong></p>
+
+        <div class="math-expression">
+            \[
+            2x + 3 = 7
+            \]
+        </div>
+
+        <p>
+            Primero restamos 3 en ambos lados de la igualdad:
+        </p>
+
+        <div class="math-expression">
+            \[
+            2x + 3 - 3 = 7 - 3
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            2x = 4
+            \]
+        </div>
+
+        <p>
+            Luego dividimos entre 2:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x = \frac{4}{2}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x = 2
+            \]
+        </div>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Comprobación:</strong></p>
+
+        <p>
+            Reemplazamos \(x = 2\) en la ecuación original:
+        </p>
+
+        <div class="math-expression">
+            \[
+            2(2) + 3 = 7
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            4 + 3 = 7
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            7 = 7
+            \]
+        </div>
+
+        <p>
+            Como la igualdad se cumple, la solución es correcta.
+        </p>
+    </div>
+
+    <div class="definition-box">
+        <p>
+            Para resolver ecuaciones lineales, puedes seguir estos pasos:
+        </p>
+
+        <ol class="step-list">
+            <li>Identifica la variable que debes encontrar.</li>
+            <li>Organiza los términos con variable en un lado de la igualdad.</li>
+            <li>Organiza los números constantes en el otro lado.</li>
+            <li>Realiza las operaciones necesarias para despejar la variable.</li>
+            <li>Comprueba el resultado reemplazando el valor encontrado.</li>
+        </ol>
+    </div>
+
+
+    <h3>5.2 Inecuaciones lineales</h3>
+
+    <div class="definition-box">
+        <p>
+            Una <strong>inecuación lineal</strong> es una desigualdad algebraica en la que la variable tiene exponente 1.
+            A diferencia de una ecuación, su respuesta no suele ser un único número, sino un conjunto de valores.
+        </p>
+
+        <p>
+            Las inecuaciones usan signos de desigualdad:
+        </p>
+
+        <div class="math-expression">
+            \[
+            <,\quad >,\quad \leq,\quad \geq
+            \]
+        </div>
+
+        <ul class="clean-list">
+            <li>\(<\): menor que.</li>
+            <li>\(>\): mayor que.</li>
+            <li>\(\leq\): menor o igual que.</li>
+            <li>\(\geq\): mayor o igual que.</li>
+        </ul>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 2:</strong></p>
+
+        <p><strong>Resolver:</strong></p>
+
+        <div class="math-expression">
+            \[
+            3x - 4 > 8
+            \]
+        </div>
+
+        <p>
+            Primero sumamos 4 en ambos lados:
+        </p>
+
+        <div class="math-expression">
+            \[
+            3x - 4 + 4 > 8 + 4
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            3x > 12
+            \]
+        </div>
+
+        <p>
+            Luego dividimos entre 3:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x > 4
+            \]
+        </div>
+
+        <p>
+            Esto significa que la solución son todos los números mayores que 4.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo 3:</strong></p>
+
+        <p><strong>Resolver:</strong></p>
+
+        <div class="math-expression">
+            \[
+            2x + 1 \leq 9
+            \]
+        </div>
+
+        <p>
+            Restamos 1 en ambos lados:
+        </p>
+
+        <div class="math-expression">
+            \[
+            2x \leq 8
+            \]
+        </div>
+
+        <p>
+            Dividimos entre 2:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x \leq 4
+            \]
+        </div>
+
+        <p>
+            Esto significa que la solución son todos los números menores o iguales que 4.
+        </p>
+    </div>
+
+    <div class="definition-box">
+        <p>
+            Hay una regla muy importante en las inecuaciones:
+        </p>
+
+        <p>
+            Cuando multiplicas o divides ambos lados de una inecuación por un número negativo,
+            el signo de desigualdad cambia de dirección.
+        </p>
+
+        <div class="math-expression">
+            \[
+            -2x < 6
+            \]
+        </div>
+
+        <p>
+            Al dividir entre \(-2\), el signo cambia:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x > -3
+            \]
+        </div>
+    </div>
+
+
+    <h3>5.3 Representación de soluciones con intervalos</h3>
+
+    <div class="definition-box">
+        <p>
+            Las soluciones de una inecuación se pueden representar usando <strong>intervalos</strong>.
+            Un intervalo es una forma de escribir un conjunto de números reales que están entre dos valores
+            o que se extienden hacia el infinito.
+        </p>
+
+        <p>
+            Para leer un intervalo, es importante observar si usa paréntesis o corchetes:
+        </p>
+
+        <ul class="clean-list">
+            <li>Los <strong>paréntesis</strong> \( (\ ) \) indican que el extremo no se incluye.</li>
+            <li>Los <strong>corchetes</strong> \( [\ ] \) indican que el extremo sí se incluye.</li>
+        </ul>
+    </div>
+
+    <h3>5.4 Tabla de repaso sobre intervalos</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|c|}
+        \hline
+        \textbf{Tipo de intervalo} & \textbf{Notación} & \textbf{Desigualdad} & \textbf{Lectura} \\
+        \hline
+        \text{Abierto} & (a,b) & a < x < b & \text{No incluye } a \text{ ni } b \\
+        \hline
+        \text{Cerrado} & [a,b] & a \leq x \leq b & \text{Incluye } a \text{ y } b \\
+        \hline
+        \text{Semiabierto por la derecha} & [a,b) & a \leq x < b & \text{Incluye } a \text{, pero no incluye } b \\
+        \hline
+        \text{Semiabierto por la izquierda} & (a,b] & a < x \leq b & \text{No incluye } a \text{, pero sí incluye } b \\
+        \hline
+        \text{Infinito positivo} & (a,\infty) & x > a & \text{Todos los números mayores que } a \\
+        \hline
+        \text{Infinito positivo con extremo incluido} & [a,\infty) & x \geq a & \text{Todos los números mayores o iguales que } a \\
+        \hline
+        \text{Infinito negativo} & (-\infty,b) & x < b & \text{Todos los números menores que } b \\
+        \hline
+        \text{Infinito negativo con extremo incluido} & (-\infty,b] & x \leq b & \text{Todos los números menores o iguales que } b \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplos de intervalos:</strong></p>
+
+        <p>
+            Si la solución de una inecuación es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x > 4
+            \]
+        </div>
+
+        <p>
+            Entonces se escribe en intervalo así:
+        </p>
+
+        <div class="math-expression">
+            \[
+            (4,\infty)
+            \]
+        </div>
+
+        <p>
+            El número 4 no se incluye porque la desigualdad es mayor que, no mayor o igual que.
+        </p>
+
+        <br>
+
+        <p>
+            Si la solución es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x \leq 4
+            \]
+        </div>
+
+        <p>
+            Entonces se escribe:
+        </p>
+
+        <div class="math-expression">
+            \[
+            (-\infty,4]
+            \]
+        </div>
+
+        <p>
+            El número 4 sí se incluye porque la desigualdad indica menor o igual que.
+        </p>
+    </div>
+
+
+    <h3>5.5 Diferencias entre ecuación e inecuación</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Aspecto} & \textbf{Ecuación lineal} & \textbf{Inecuación lineal} \\
+        \hline
+        \text{Signo principal} & = & <,\;>,\;\leq,\;\geq \\
+        \hline
+        \text{Resultado} & \text{Generalmente un valor} & \text{Un conjunto de valores} \\
+        \hline
+        \text{Ejemplo} & 2x + 3 = 7 & 2x + 3 > 7 \\
+        \hline
+        \text{Solución} & x = 2 & x > 2 \\
+        \hline
+        \text{Representación} & \text{Valor puntual} & \text{Intervalo o recta numérica} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <div class="definition-box">
+        <p>
+            En resumen, las ecuaciones lineales permiten encontrar el valor exacto de una variable,
+            mientras que las inecuaciones permiten encontrar un rango de valores posibles.
+            Por eso, las inecuaciones suelen representarse mediante intervalos o en la recta numérica.
+        </p>
+
+        <ol class="step-list">
+            <li>Identifica si el ejercicio tiene igualdad o desigualdad.</li>
+            <li>Si tiene igualdad, resuelve como ecuación lineal.</li>
+            <li>Si tiene desigualdad, resuelve como inecuación.</li>
+            <li>Recuerda cambiar el signo si multiplicas o divides por un número negativo.</li>
+            <li>Representa la solución de la inecuación usando intervalos.</li>
+        </ol>
+    </div>
+</div>
+
+
+
+
+
+
+<!-- SECCIÓN 6 -->
+<div class="topic-section">
+    <h2>6. Ecuaciones Cuadráticas</h2>
+
+    <div class="definition-box">
+        <p>
+            Una <strong>ecuación cuadrática</strong> es una igualdad algebraica en la que la variable
+            aparece elevada al cuadrado. Su forma general es:
+        </p>
+
+        <div class="math-expression">
+            \[
+            ax^2 + bx + c = 0
+            \]
+        </div>
+
+        <p>
+            Donde \(a\), \(b\) y \(c\) son números reales, y \(a \neq 0\). El valor de \(a\)
+            no puede ser cero porque, si eso ocurre, la ecuación dejaría de ser cuadrática.
+        </p>
+    </div>
+
+    <h3>6.1 Elementos de una ecuación cuadrática</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Elemento} & \textbf{Significado} & \textbf{Ejemplo en } 2x^2 - 5x + 3 = 0 \\
+        \hline
+        a & \text{Coeficiente del término cuadrático} & 2 \\
+        \hline
+        b & \text{Coeficiente del término lineal} & -5 \\
+        \hline
+        c & \text{Término independiente} & 3 \\
+        \hline
+        ax^2 & \text{Término cuadrático} & 2x^2 \\
+        \hline
+        bx & \text{Término lineal} & -5x \\
+        \hline
+        c & \text{Número sin variable} & 3 \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 5x + 6 = 0
+            \]
+        </div>
+
+        <p>
+            En esta ecuación:
+        </p>
+
+        <ul class="clean-list">
+            <li>\(a = 1\)</li>
+            <li>\(b = -5\)</li>
+            <li>\(c = 6\)</li>
+        </ul>
+    </div>
+
+
+    <h3>6.2 Métodos para resolver ecuaciones cuadráticas</h3>
+
+    <div class="definition-box">
+        <p>
+            Existen diferentes métodos para resolver ecuaciones cuadráticas. La elección del método
+            depende de la forma de la ecuación y de qué tan fácil sea factorizarla.
+        </p>
+    </div>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Método} & \textbf{Cuándo usarlo} & \textbf{Idea principal} \\
+        \hline
+        \text{Factorización} & \text{Cuando el trinomio se puede descomponer fácilmente} & 
+        \text{Escribir la ecuación como producto de factores} \\
+        \hline
+        \text{Fórmula general} & \text{Cuando no es fácil factorizar} & 
+        \text{Reemplazar } a, b, c \text{ en la fórmula cuadrática} \\
+        \hline
+        \text{Completar el cuadrado} & \text{Cuando se quiere transformar la ecuación en un cuadrado perfecto} & 
+        \text{Reescribir la expresión como } (x+h)^2 \\
+        \hline
+        \text{Raíz cuadrada} & \text{Cuando no hay término lineal} & 
+        \text{Despejar } x^2 \text{ y aplicar raíz} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+
+    <h3>6.3 Resolución por factorización</h3>
+
+    <div class="definition-box">
+        <p>
+            La <strong>factorización</strong> se usa cuando la ecuación cuadrática puede escribirse
+            como el producto de dos factores. Luego, se iguala cada factor a cero.
+        </p>
+
+        <div class="math-expression">
+            \[
+            (x + m)(x + n) = 0
+            \]
+        </div>
+
+        <p>
+            Si el producto de dos factores es cero, entonces al menos uno de ellos debe ser cero.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo por factorización:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 5x + 6 = 0
+            \]
+        </div>
+
+        <p>
+            Buscamos dos números que multiplicados den \(6\) y sumados den \(-5\):
+        </p>
+
+        <div class="math-expression">
+            \[
+            -2 \times -3 = 6, \quad -2 + (-3) = -5
+            \]
+        </div>
+
+        <p>
+            Entonces:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 5x + 6 = (x - 2)(x - 3)
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            (x - 2)(x - 3) = 0
+            \]
+        </div>
+
+        <p>
+            Igualamos cada factor a cero:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x - 2 = 0 \Rightarrow x = 2
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x - 3 = 0 \Rightarrow x = 3
+            \]
+        </div>
+
+        <p>
+            Por lo tanto, las soluciones son:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x = 2, \quad x = 3
+            \]
+        </div>
+    </div>
+
+
+    <h3>6.4 Fórmula general</h3>
+
+    <div class="definition-box">
+        <p>
+            La <strong>fórmula general</strong> permite resolver cualquier ecuación cuadrática
+            de la forma \(ax^2 + bx + c = 0\).
+        </p>
+
+        <div class="math-expression">
+            \[
+            x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+            \]
+        </div>
+
+        <p>
+            En esta fórmula, el símbolo \(\pm\) indica que se deben calcular dos posibilidades:
+            una usando suma y otra usando resta.
+        </p>
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo usando fórmula general:</strong></p>
+
+        <div class="math-expression">
+            \[
+            x^2 - 5x + 6 = 0
+            \]
+        </div>
+
+        <p>
+            Identificamos los valores:
+        </p>
+
+        <div class="math-expression">
+            \[
+            a = 1, \quad b = -5, \quad c = 6
+            \]
+        </div>
+
+        <p>
+            Reemplazamos en la fórmula:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(1)(6)}}{2(1)}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x = \frac{5 \pm \sqrt{25 - 24}}{2}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x = \frac{5 \pm \sqrt{1}}{2}
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x = \frac{5 \pm 1}{2}
+            \]
+        </div>
+
+        <p>
+            Calculamos las dos soluciones:
+        </p>
+
+        <div class="math-expression">
+            \[
+            x_1 = \frac{5 + 1}{2} = \frac{6}{2} = 3
+            \]
+        </div>
+
+        <div class="math-expression">
+            \[
+            x_2 = \frac{5 - 1}{2} = \frac{4}{2} = 2
+            \]
+        </div>
+    </div>
+
+
+    <h3>6.5 El discriminante</h3>
+
+    <div class="definition-box">
+        <p>
+            El <strong>discriminante</strong> es la parte de la fórmula general que está dentro
+            de la raíz cuadrada.
+        </p>
+
+        <div class="math-expression">
+            \[
+            \Delta = b^2 - 4ac
+            \]
+        </div>
+
+        <p>
+            Este valor permite saber cuántas soluciones reales tiene una ecuación cuadrática.
+        </p>
+    </div>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Valor del discriminante} & \textbf{Tipo de solución} & \textbf{Interpretación} \\
+        \hline
+        \Delta > 0 & \text{Dos soluciones reales diferentes} & 
+        \text{La parábola corta el eje } x \text{ en dos puntos} \\
+        \hline
+        \Delta = 0 & \text{Una solución real doble} & 
+        \text{La parábola toca el eje } x \text{ en un solo punto} \\
+        \hline
+        \Delta < 0 & \text{No tiene soluciones reales} & 
+        \text{La parábola no corta el eje } x \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+
+    <h3>6.6 Tabla de repaso de ecuaciones cuadráticas</h3>
+
+    <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|}
+        \hline
+        \textbf{Concepto} & \textbf{Forma o regla} & \textbf{Ejemplo} \\
+        \hline
+        \text{Forma general} & ax^2 + bx + c = 0 & 2x^2 - 3x + 1 = 0 \\
+        \hline
+        \text{Coeficiente cuadrático} & a & \text{En } 2x^2 - 3x + 1, \; a = 2 \\
+        \hline
+        \text{Coeficiente lineal} & b & \text{En } 2x^2 - 3x + 1, \; b = -3 \\
+        \hline
+        \text{Término independiente} & c & \text{En } 2x^2 - 3x + 1, \; c = 1 \\
+        \hline
+        \text{Fórmula general} & x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} & 
+        \text{Sirve para cualquier ecuación cuadrática} \\
+        \hline
+        \text{Discriminante} & \Delta = b^2 - 4ac & 
+        \text{Indica el tipo de solución} \\
+        \hline
+        \end{array}
+        \]
+    </div>
+
+
+    <h3>6.7 Pasos para resolver una ecuación cuadrática</h3>
+
+    <div class="definition-box">
+        <p>
+            Para resolver una ecuación cuadrática, puedes seguir estos pasos:
+        </p>
+
+        <ol class="step-list">
+            <li>Verifica que la ecuación esté igualada a cero.</li>
+            <li>Identifica los valores de \(a\), \(b\) y \(c\).</li>
+            <li>Revisa si se puede resolver fácilmente por factorización.</li>
+            <li>Si no se puede factorizar, usa la fórmula general.</li>
+            <li>Calcula el discriminante para saber qué tipo de soluciones tendrá.</li>
+            <li>Comprueba las soluciones reemplazándolas en la ecuación original.</li>
+        </ol>
+    </div>
+
+    <div class="definition-box">
+        <p>
+            En resumen, las ecuaciones cuadráticas permiten encontrar los valores de \(x\)
+            que hacen verdadera una expresión de segundo grado. Pueden resolverse por factorización,
+            por fórmula general, completando el cuadrado o usando raíz cuadrada, según la forma
+            de la ecuación.
+        </p>
+    </div>
+</div>
+<footer class="module-footer">
+    <div class="container">
+        <p>Módulo de Álgebra Elemental</p>
+    </div>
+</footer>
+
+</body>
+</html>

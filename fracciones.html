@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Números Racionales</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* Estilos específicos para este módulo */
+        .definition-box {
+            background-color: #f0f7ff;
+            border-left: 5px solid #4a6fa5;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .example-box {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .topic-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .subsection {
+            margin-left: 20px;
+            padding: 10px 0;
+        }
+        
+        .math-expression {
+            font-size: 1.1em;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .lista1{
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <h1>Módulo: Números Racionales</h1>
+        <p>
+            Estudio completo de los números racionales, incluyendo su definición formal,
+            representación como fracciones y decimales, operaciones fundamentales y 
+            aplicaciones avanzadas.
+        </p>
+    </div>
+</section>
+
+<section class="interactive-section">
+    <div class="container">
+
+        <!-- SECCIÓN 1: DEFINICIÓN FORMAL -->
+        <div class="topic-section">
+            <h2>1. Definición Formal de Números Racionales</h2>
+            
+            <div class="definition-box">
+                <p><strong>Definición:</strong> Un número racional es cualquier número que puede expresarse como el cociente de dos números enteros, donde el denominador es distinto de cero.</p>
+                <div class="math-expression">
+                    \[
+                    \mathbb{Q} = \left\{ \frac{a}{b} \mid a, b \in \mathbb{Z}, b \neq 0 \right\}
+                    \]
+                </div>
+                <p>Donde:</p>
+                <ul class="lista1">
+                    <li>\(a\) es el numerador</li>
+                    <li>\(b\) es el denominador</li>
+                    <li>\(\mathbb{Z}\) representa el conjunto de números enteros</li>
+                </ul>
+                <br/><br/>
+                
+            </div>
+            
+            <div class="example-box">
+                <p><strong>Ejemplos:</strong></p>
+                <div class="math-expression">
+                    \[
+                    \frac{3}{4}, \quad -\frac{7}{2}, \quad \frac{5}{1} = 5, \quad \frac{0}{3} = 0
+                    \]
+                </div>
+                <p><strong>Contraejemplo (número irracional):</strong></p>
+                <div class="math-expression">
+                    \[
+                    \pi, \sqrt{2}, e \notin \mathbb{Q}
+                    \]
+                </div>
+            </div>
+            <div class="example-box">
+                    <p><strong>Video explicativo:</strong></p>
+                    <video controls width="100%">
+                        <source src="videos/01_definicion.mkv" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: FRACCIONES -->
+        <div class="topic-section">
+            <h2>2. Fracciones</h2>
+            
+            <h3>2.1 Concepto y Tipos</h3>
+            <p>Una fracción representa partes de un todo dividido en porciones iguales.</p>
+            
+            <div class="subsection">
+                <h4>Fracciones propias:</h4>
+                <div class="math-expression">
+                    \[
+                    \frac{a}{b} \text{ donde } |a| < |b| \quad \text{Ejemplo: } \frac{3}{5}
+                    \]
+                </div>
+                <p>Una fracción propia se caracteriza por ser menor que una unidad. Por ejemplo, en \( \frac{1}{3} \), tomas una unidad, la divides en tres partes iguales y tomas solamente una. En estas fracciones, podemos ver claramente que el numerador siempre es menor que el denominador.</p>
+                <br/>
+                <h4>Fracciones impropias:</h4>
+                <div class="math-expression">
+                    \[
+                    \frac{a}{b} \text{ donde } |a| \geq |b| \quad \text{Ejemplo: } \frac{7}{4}
+                    \]
+                </div>
+                <p>Una fracción impropia se caracteriza por ser mayor o igual a una unidad. Por ejemplo, en \( \frac{7}{2} \), tomas 3 unidades completas, cada una dividida en dos partes iguales, y luego tomas media unidad más. En estas fracciones, podemos ver claramente que el numerador siempre es mayor o igual al denominador.</p>
+                <br/>
+
+
+                <h4>Fracciones equivalentes:</h4>
+                <div class="math-expression">
+                    \[
+                    \frac{a}{b} = \frac{c}{d} \iff ad = bc \quad \text{Ejemplo: } \frac{2}{3} = \frac{4}{6}
+                    \]
+                </div>
+                <div class="example-box">
+                    <p><strong>Video explicativo:</strong></p>
+                    <video controls width="100%">
+                        <source src="videos/04_equivalencias.mkv" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+            </div>
+
+
+
+
+            <h3>2.2 ¿Cómo se nombra una fracción?</h3>
+
+            <div class="definition-box">
+                <p>
+                    Para nombrar una fracción, primero se lee el <strong>numerador</strong> 
+                    y luego el <strong>denominador</strong>. El numerador indica cuántas partes 
+                    se toman y el denominador indica en cuántas partes iguales se divide la unidad.
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    \frac{3}{4}
+                    \]
+                </div>
+
+                <p>
+                    Esta fracción se lee: <strong>tres cuartos</strong>.
+                </p>
+
+                <ul class="clean-list">
+                    <li><strong>1/2:</strong> un medio</li>
+                    <li><strong>1/3:</strong> un tercio</li>
+                    <li><strong>2/5:</strong> dos quintos</li>
+                    <li><strong>4/7:</strong> cuatro séptimos</li>
+                    <li><strong>5/10:</strong> cinco décimos</li>
+                </ul>
+
+                <p>
+                    Cuando el denominador es mayor que 10, generalmente se agrega la terminación 
+                    <strong>-avos</strong>. Por ejemplo:
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    \frac{7}{12}
+                    \]
+                </div>
+
+                <p>
+                    Se lee: <strong>siete doceavos</strong>.
+                </p>
+
+                <br>
+
+                <div class="example-box">
+                    <p><strong>Video explicativo:</strong></p>
+                    <video controls width="100%">
+                        <source src="videos/02_nombre.mkv" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div> 
+            </div>
+
+            <div class="example-box">
+                <p><strong>Ejemplos de lectura:</strong></p>
+
+                <div class="math-expression">
+                    \[
+                    \frac{2}{3} = \text{dos tercios}
+                    \]
+                </div>
+
+                <div class="math-expression">
+                    \[
+                    \frac{5}{8} = \text{cinco octavos}
+                    \]
+                </div>
+
+                <div class="math-expression">
+                    \[
+                    \frac{9}{15} = \text{nueve quinceavos}
+                    \]
+                </div>
+            </div>
+
+
+
+
+
+            <h3>2.3 ¿Qué son los números decimales?</h3>
+
+            <div class="definition-box">
+                <p>
+                    Los <strong>números decimales</strong> son números que tienen una parte entera 
+                    y una parte decimal, separadas por una coma. Se usan para representar cantidades 
+                    que no siempre son completas, sino que pueden estar divididas en partes más pequeñas.
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    2,5 \quad 0,75 \quad 13,48
+                    \]
+                </div>
+
+                <p>
+                    Es importante recordar que un número decimal, al final, es otra forma de 
+                    <strong>representar una fracción</strong>. Es decir, muchas cantidades pueden 
+                    escribirse como fracción o como número decimal.
+                </p>
+
+                <p>
+                    En un número decimal, la parte que está antes de la coma se llama 
+                    <strong>parte entera</strong> y la parte que está después de la coma se llama 
+                    <strong>parte decimal</strong>.
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    4,32
+                    \]
+                </div>
+
+                <p>
+                    En este ejemplo, el <strong>4</strong> es la parte entera y el 
+                    <strong>32</strong> es la parte decimal.
+                </p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Ejemplos simples:</strong></p>
+
+                <p>
+                    El número decimal <strong>0,5</strong> representa cinco décimos. También se puede escribir como fracción:
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    0,5 = \frac{5}{10}
+                    \]
+                </div>
+
+                <p>
+                    El número decimal <strong>0,25</strong> representa veinticinco centésimos. También se puede escribir como fracción:
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    0,25 = \frac{25}{100}
+                    \]
+                </div>
+
+                <p>
+                    Por eso, los números decimales y las fracciones están relacionados: son dos formas 
+                    diferentes de expresar una misma cantidad.
+                </p>
+            </div>
+
+
+
+            <h3>2.4 ¿Cómo se nombran los números decimales?</h3>
+
+            <div class="definition-box">
+                <p>
+                    Para nombrar un número decimal, primero se lee el número completo sin la coma
+                    y luego se nombra la posición decimal en la que termina.
+                </p>
+
+                <p>
+                    La posición decimal depende de cuántas cifras hay después de la coma:
+                </p>
+
+                <ul class="clean-list">
+                    <li><strong>1 cifra decimal:</strong> décimos.</li>
+                    <li><strong>2 cifras decimales:</strong> centésimos.</li>
+                    <li><strong>3 cifras decimales:</strong> milésimos.</li>
+                    <li><strong>4 cifras decimales:</strong> diezmilésimos.</li>
+                    <li><strong>5 cifras decimales:</strong> cienmilésimos.</li>
+                    <li><strong>6 cifras decimales:</strong> millonésimos.</li>
+                </ul>
+
+                <br>
+
+
+
+
+            </div>
+
+            <div class="example-box">
+                <p><strong>Ejemplos:</strong></p>
+
+                <p>
+                    Si tenemos el número decimal:
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    0,328 = \frac{328}{1000}
+                    \]
+                </div>
+
+                <p>
+                    Como tiene tres cifras después de la coma, se lee:
+                    <strong>trescientas veintiocho milésimas</strong>.
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    92,5 = \frac{925}{10}
+                    \]
+                </div>
+
+                <p>
+                    Como tiene una cifra después de la coma, se lee:
+                    <strong>novecientas veinticinco décimas</strong>.
+                </p>
+
+                <div class="math-expression">
+                    \[
+                    0,000008 = \frac{8}{1000000}
+                    \]
+                </div>
+
+                <p>
+                    Como tiene seis cifras después de la coma, se lee:
+                    <strong>ocho millonésimas</strong>.
+                </p>
+
+                <div class="example-box">
+                <p><strong>Video explicativo:</strong></p>
+                <video controls width="100%">
+                    <source src="videos/09_nombre_decimales.mkv" type="video/mp4">
+                    Tu navegador no soporta la etiqueta de video.
+                </video>
+            </div>
+
+            </div>
+
+
+
+
+
+            <h3>2.5 Operaciones en los números racionales</h3>
+            
+            <div class="subsection">
+                <h4>Suma y Resta:</h4>
+
+                <div class="definition-box">
+                    <p>
+                        Para sumar o restar fracciones con diferente denominador, se busca una fracción equivalente
+                        que permita trabajar con un mismo denominador. Una forma general de hacerlo es:
+                    </p>
+
+                    <div class="math-expression">
+                        \[
+                        \frac{a}{b} \pm \frac{c}{d} = \frac{ad \pm bc}{bd}
+                        \]
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Ejemplo con fracciones:</strong></p>
+
+                    <div class="math-expression">
+                        \[
+                        \frac{1}{2} + \frac{1}{3} = \frac{1\cdot3 + 1\cdot2}{2\cdot3} = \frac{3 + 2}{6} = \frac{5}{6}
+                        \]
+                    </div>
+                </div>
+
+                <div class="definition-box">
+                    <p>
+                        Para sumar o restar <strong>números decimales</strong>, es importante ubicar correctamente
+                        la coma decimal. Las unidades deben quedar debajo de las unidades, los décimos debajo de los
+                        décimos, los centésimos debajo de los centésimos, y así sucesivamente.
+                    </p>
+
+                    <p>
+                        Si un número tiene menos cifras decimales que otro, se pueden agregar ceros al final
+                        para facilitar la operación.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Ejemplo de suma con decimales:</strong></p>
+
+                    <div class="math-expression">
+                        \[
+                        2,35 + 1,4 = 2,35 + 1,40 = 3,75
+                        \]
+                    </div>
+
+                    <p>
+                        En este caso, agregamos un cero a <strong>1,4</strong> para escribirlo como
+                        <strong>1,40</strong>. Así podemos sumar correctamente centésimos con centésimos.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Ejemplo de resta con decimales:</strong></p>
+
+                    <div class="math-expression">
+                        \[
+                        5,8 - 2,36 = 5,80 - 2,36 = 3,44
+                        \]
+                    </div>
+
+                    <p>
+                        En este caso, agregamos un cero a <strong>5,8</strong> para escribirlo como
+                        <strong>5,80</strong>. Esto permite restar ordenadamente cada posición decimal.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Video explicativo:</strong></p>
+
+                    <video id="videoSumaResta" controls width="100%">
+                        <source src="videos/06_suma_resta.mkv" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+
+
+
+
+
+                
+                <h4>Multiplicación:</h4>
+
+                <div class="definition-box">
+                    <p>
+                        Para multiplicar fracciones, se multiplican los numeradores entre sí y los denominadores entre sí.
+                    </p>
+
+                    <div class="math-expression">
+                        \[
+                        \frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}
+                        \]
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Ejemplo de multiplicación con fracciones:</strong></p>
+
+                    <div class="math-expression">
+                        \[
+                        \frac{2}{3} \times \frac{4}{5} = \frac{2 \times 4}{3 \times 5} = \frac{8}{15}
+                        \]
+                    </div>
+
+                    <p>
+                        En este caso, multiplicamos <strong>2 × 4</strong> para obtener el numerador
+                        y <strong>3 × 5</strong> para obtener el denominador.
+                    </p>
+                </div>
+
+                <div class="definition-box">
+                    <p>
+                        Para multiplicar <strong>números decimales</strong>, primero se multiplican como si no tuvieran coma.
+                        Después, se cuenta cuántas cifras decimales hay en total entre los dos números y se ubica la coma
+                        en el resultado.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Ejemplo de multiplicación con decimales:</strong></p>
+
+                    <div class="math-expression">
+                        \[
+                        2,5 \times 1,3 = 3,25
+                        \]
+                    </div>
+
+                    <p>
+                        Primero multiplicamos <strong>25 × 13 = 325</strong>. Luego contamos las cifras decimales:
+                        <strong>2,5</strong> tiene una cifra decimal y <strong>1,3</strong> tiene una cifra decimal.
+                        En total son dos cifras decimales, por eso el resultado es <strong>3,25</strong>.
+                    </p>
+                </div>
+
+
+                <h4>División:</h4>
+
+                <div class="definition-box">
+                    <p>
+                        Para dividir fracciones, se conserva la primera fracción, se cambia la división por multiplicación
+                        y se invierte la segunda fracción.
+                    </p>
+
+                    <div class="math-expression">
+                        \[
+                        \frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c} = \frac{ad}{bc}
+                        \]
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Ejemplo de división con fracciones:</strong></p>
+
+                    <div class="math-expression">
+                        \[
+                        \frac{3}{4} \div \frac{2}{5} = \frac{3}{4} \times \frac{5}{2} = \frac{15}{8}
+                        \]
+                    </div>
+
+                    <p>
+                        La segunda fracción, <strong>\(\frac{2}{5}\)</strong>, se invierte y queda
+                        <strong>\(\frac{5}{2}\)</strong>. Luego se multiplican las fracciones.
+                    </p>
+                </div>
+
+                <div class="definition-box">
+                    <p>
+                        Para dividir <strong>números decimales</strong>, se puede transformar el divisor en un número entero.
+                        Para lograrlo, se mueve la coma hacia la derecha. La coma también debe moverse la misma cantidad
+                        de lugares en el dividendo.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Ejemplo de división con decimales:</strong></p>
+
+                    <div class="math-expression">
+                        \[
+                        4,8 \div 1,2 = 48 \div 12 = 4
+                        \]
+                    </div>
+
+                    <p>
+                        Como <strong>1,2</strong> tiene una cifra decimal, movemos la coma un lugar a la derecha
+                        en ambos números. Así, <strong>4,8</strong> se convierte en <strong>48</strong> y 
+                        <strong>1,2</strong> se convierte en <strong>12</strong>.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <p><strong>Video explicativo:</strong></p>
+
+                    <video controls width="100%">
+                        <source src="videos/07_multiplicacion_division.mkv" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+                    
+            </div>
+        </div>
+
+
+
+
+        <!-- SECCIÓN 3: DECIMALES -->
+        <div class="topic-section">
+            <h2>3. Decimales</h2>
+            
+            <p>Los números racionales pueden expresarse como decimales finitos o periódicos.</p>
+            
+            <div class="subsection">
+                <h4>Decimal finito:</h4>
+                <div class="math-expression">
+                    \[
+                    \frac{3}{4} = 0.75
+                    \]
+                </div>
+                
+                <h4>Decimal periódico puro:</h4>
+                <div class="math-expression">
+                    \[
+                    \frac{1}{3} = 0.\overline{3} = 0.333\ldots
+                    \]
+                </div>
+                
+                <h4>Decimal periódico mixto:</h4>
+                <div class="math-expression">
+                    \[
+                    \frac{7}{12} = 0.58\overline{3} = 0.58333\ldots
+                    \]
+                </div>
+            </div>
+            
+            <h3>3.1 Conversión entre fracciones y decimales</h3>
+            
+            <div class="subsection">
+                <h4>Decimal a fracción (caso finito):</h4>
+                <div class="math-expression">
+                    \[
+                    0.75 = \frac{75}{100} = \frac{3}{4}
+                    \]
+                </div>
+                
+                <h4>Decimal periódico a fracción:</h4>
+                <div class="example-box">
+                    <p><strong>Ejemplo: Convertir \(0.\overline{6}\) a fracción</strong></p>
+                    <p>Sea \(x = 0.\overline{6}\)</p>
+                    <p>Entonces \(10x = 6.\overline{6}\)</p>
+                    <p>Restando: \(10x - x = 6.\overline{6} - 0.\overline{6}\)</p>
+                    <p>\(9x = 6\)</p>
+                    <div class="math-expression">
+                        \[
+                        x = \frac{6}{9} = \frac{2}{3}
+                        \]
+                    </div>
+                </div>
+                <div class="example-box">
+                        <p><strong>Video explicativo:</strong></p>
+                        <video controls width="100%">
+                            <source src="videos/05_conversion.mkv" type="video/mp4">
+                            Tu navegador no soporta la etiqueta de video.
+                        </video>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- SECCIÓN 4: POTENCIACIÓN -->
+        <div class="topic-section">
+            <h2>4. Potenciación de Racionales</h2>
+            
+            <div class="math-expression">
+                \[
+                \left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}
+                \]
+            </div>
+            
+            <div class="subsection">
+                <h4>Exponente positivo:</h4>
+                <div class="math-expression">
+                    \[
+                    \left(\frac{2}{3}\right)^3 = \frac{2^3}{3^3} = \frac{8}{27}
+                    \]
+                </div>
+                
+                <h4>Exponente negativo:</h4>
+                <div class="math-expression">
+                    \[
+                    \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n
+                    \]
+                </div>
+                <div class="example-box">
+                    <div class="math-expression">
+                        \[
+                        \left(\frac{3}{4}\right)^{-2} = \left(\frac{4}{3}\right)^2 = \frac{16}{9}
+                        \]
+                    </div>
+                </div>
+                <div class="example-box">
+                        <p><strong>Video explicativo:</strong></p>
+                        <video controls width="100%">
+                            <source src="videos/08_potenciacion.mkv" type="video/mp4">
+                            Tu navegador no soporta la etiqueta de video.
+                        </video>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: RADICACIÓN -->
+        <div class="topic-section">
+            <h2>5. Radicación de Racionales</h2>
+            
+            <div class="math-expression">
+                \[
+                \sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}}, \quad b \neq 0
+                \]
+            </div>
+            
+            <div class="example-box">
+                <p><strong>Ejemplos:</strong></p>
+                <div class="math-expression">
+                    \[
+                    \sqrt{\frac{9}{25}} = \frac{\sqrt{9}}{\sqrt{25}} = \frac{3}{5}
+                    \]
+                </div>
+                <div class="math-expression">
+                    \[
+                    \sqrt[3]{\frac{8}{27}} = \frac{\sqrt[3]{8}}{\sqrt[3]{27}} = \frac{2}{3}
+                    \]
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6: LOGARITMOS -->
+        <div class="topic-section">
+            <h2>6. Logaritmos con Racionales</h2>
+            
+            <p>Propiedades de logaritmos aplicadas a números racionales:</p>
+            
+            <div class="subsection">
+                <h4>Logaritmo de una fracción:</h4>
+                <div class="math-expression">
+                    \[
+                    \log_b\left(\frac{a}{c}\right) = \log_b(a) - \log_b(c)
+                    \]
+                </div>
+                
+                <h4>Ejemplos:</h4>
+                <div class="example-box">
+                    <div class="math-expression">
+                        \[
+                        \log\left(\frac{1}{10}\right) = \log(1) - \log(10) = 0 - 1 = -1
+                        \]
+                    </div>
+                    <div class="math-expression">
+                        \[
+                        \log_2\left(\frac{1}{4}\right) = \log_2(1) - \log_2(4) = 0 - 2 = -2
+                        \]
+                    </div>
+                    <div class="math-expression">
+                        \[
+                        \log\left(\frac{100}{25}\right) = \log(100) - \log(25) = 2 - \log(5^2) = 2 - 2\log(5)
+                        \]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- SECCIÓN 7: ECUACIONES CON RACIONALES -->
+        <div class="topic-section">
+            <h2>7. Ecuaciones con Racionales</h2>
+            
+            <div class="subsection">
+                <h4>Ecuación lineal con fracciones:</h4>
+                <div class="example-box">
+                    <p><strong>Resolver:</strong> \(\frac{x}{2} + \frac{1}{3} = \frac{5}{6}\)</p>
+                    <p><strong>Solución:</strong></p>
+                    <p>1. Encontrar mínimo común denominador (MCD = 6):</p>
+                    <div class="math-expression">
+                        \[
+                        6 \times \frac{x}{2} + 6 \times \frac{1}{3} = 6 \times \frac{5}{6}
+                        \]
+                    </div>
+                    <p>2. Simplificar:</p>
+                    <div class="math-expression">
+                        \[
+                        3x + 2 = 5
+                        \]
+                    </div>
+                    <p>3. Resolver:</p>
+                    <div class="math-expression">
+                        \[
+                        3x = 3 \quad \Rightarrow \quad x = 1
+                        \]
+                    </div>
+                </div>
+                
+                <h4>Ecuación con variable en el denominador:</h4>
+                <div class="example-box">
+                    <p><strong>Resolver:</strong> \(\frac{3}{x-1} = \frac{2}{x+2}\)</p>
+                    <p><strong>Solución:</strong></p>
+                    <p>1. Multiplicar en cruz:</p>
+                    <div class="math-expression">
+                        \[
+                        3(x+2) = 2(x-1)
+                        \]
+                    </div>
+                    <p>2. Expandir:</p>
+                    <div class="math-expression">
+                        \[
+                        3x + 6 = 2x - 2
+                        \]
+                    </div>
+                    <p>3. Resolver:</p>
+                    <div class="math-expression">
+                        \[
+                        3x - 2x = -2 - 6 \quad \Rightarrow \quad x = -8
+                        \]
+                    </div>
+                    <p>4. Verificar que no anule denominadores: OK</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 8: APLICACIONES Y EJERCICIOS -->
+        <div class="topic-section">
+            <h2>8. Aplicaciones y Ejercicios Prácticos</h2>
+            
+            <div class="example-box">
+                <p><strong>Problema 1:</strong> Si tengo \(\frac{3}{4}\) de una pizza y como \(\frac{1}{3}\) de lo que tengo, ¿qué fracción de la pizza completa he comido?</p>
+                <p><strong>Solución:</strong></p>
+                <div class="math-expression">
+                    \[
+                    \frac{3}{4} \times \frac{1}{3} = \frac{3 \times 1}{4 \times 3} = \frac{3}{12} = \frac{1}{4}
+                    \]
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <p><strong>Problema 2:</strong> Resolver la ecuación cuadrática con coeficientes racionales:</p>
+                <div class="math-expression">
+                    \[
+                    \frac{1}{2}x^2 + \frac{2}{3}x - \frac{1}{6} = 0
+                    \]
+                </div>
+                <p><strong>Solución:</strong> Multiplicar toda la ecuación por 6 (MCD):</p>
+                <div class="math-expression">
+                    \[
+                    3x^2 + 4x - 1 = 0
+                    \]
+                </div>
+                <p>Usando la fórmula cuadrática:</p>
+                <div class="math-expression">
+                    \[
+                    x = \frac{-4 \pm \sqrt{16 + 12}}{6} = \frac{-4 \pm \sqrt{28}}{6} = \frac{-4 \pm 2\sqrt{7}}{6} = \frac{-2 \pm \sqrt{7}}{3}
+                    \]
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="module-footer">
+    <div class="container">
+        <p>Módulo de Números Racionales - Matemáticas</p>
+        <p>© 2024 - Todos los derechos reservados</p>
+    </div>
+</footer>
+
+</body>
+</html>

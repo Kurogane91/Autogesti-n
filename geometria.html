@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Geometría</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+<style>
+    .solid-img {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    display: block;
+}
+
+.solid-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 140px;
+}
+</style>
+
+
+
+<section class="hero">
+<div class="container">
+    <h1>Módulo: Geometría Plana</h1>
+    <p>Estudio de figuras geométricas, áreas, perímetros y teoremas fundamentales.</p>
+</div>
+</section>
+
+<section class="interactive-section">
+<div class="container">
+
+
+<div class="topic-section">
+    <h2>1. Conceptos básicos</h2>
+    <div class="intro-box">
+        <p>La geometría estudia las formas, tamaños, posiciones y relaciones entre puntos, rectas, planos y cuerpos. Es una base importante para comprender el espacio, el diseño, la arquitectura, la ingeniería y muchas aplicaciones de la vida cotidiana.</p>
+    </div>
+
+    <div class="math-expression">
+    \[
+    \text{Punto, recta y plano son los elementos fundamentales de la geometría.}
+    \]
+    </div>
+
+    <ul class="clean-list">
+        <li><strong>Punto:</strong> indica una posición en el espacio.</li>
+        <li><strong>Recta:</strong> sucesión infinita de puntos que sigue una misma dirección.</li>
+        <li><strong>Plano:</strong> superficie bidimensional que contiene infinitos puntos y rectas.</li>
+    </ul>
+</div>
+
+<div class="topic-section">
+    <h2>2. Figuras planas más comunes</h2>
+    <p>Las figuras planas son formas bidimensionales: tienen largo y ancho, pero no profundidad.</p>
+
+    <div class="figure-grid">
+        <div class="figure-card">
+            <div class="shape-preview">
+                <svg class="shape-svg float-shape" viewBox="0 0 120 120" aria-label="Triángulo">
+                    <polygon class="fill-soft" points="60,18 20,95 100,95"></polygon>
+                </svg>
+            </div>
+            <h3>Triángulo</h3>
+            <p>Tiene tres lados, tres vértices y la suma de sus ángulos interiores es 180°.</p>
+            <span class="formula-tag">\(A = \frac{b\cdot h}{2}\)</span>
+        </div>
+
+        <div class="figure-card">
+            <div class="shape-preview">
+                <svg class="shape-svg pulse-shape" viewBox="0 0 120 120" aria-label="Cuadrado">
+                    <rect class="fill-green" x="25" y="25" width="70" height="70"></rect>
+                </svg>
+            </div>
+            <h3>Cuadrado</h3>
+            <p>Sus cuatro lados son iguales y todos sus ángulos interiores miden 90°.</p>
+            <span class="formula-tag">\(P = 4l\), \(A = l^2\)</span>
+        </div>
+
+        <div class="figure-card">
+            <div class="shape-preview">
+                <svg class="shape-svg tilt-shape" viewBox="0 0 120 120" aria-label="Rectángulo">
+                    <rect class="fill-soft" x="18" y="32" width="84" height="56" rx="4"></rect>
+                </svg>
+            </div>
+            <h3>Rectángulo</h3>
+            <p>Tiene lados opuestos iguales y cuatro ángulos rectos.</p>
+            <span class="formula-tag">\(P = 2(a+b)\), \(A = ab\)</span>
+        </div>
+
+        <div class="figure-card">
+            <div class="shape-preview">
+                <svg class="shape-svg spin-slow" viewBox="0 0 120 120" aria-label="Pentágono regular">
+                    <polygon class="fill-gold" points="60,16 98,45 84,93 36,93 22,45"></polygon>
+                </svg>
+            </div>
+            <h3>Pentágono</h3>
+            <p>Es un polígono de cinco lados. Si todos sus lados y ángulos son iguales, es regular.</p>
+            <span class="formula-tag">5 lados</span>
+        </div>
+
+        <div class="figure-card">
+            <div class="shape-preview">
+                <svg class="shape-svg float-shape" viewBox="0 0 120 120" aria-label="Hexágono regular">
+                    <polygon class="fill-soft" points="40,18 80,18 102,60 80,102 40,102 18,60"></polygon>
+                </svg>
+            </div>
+            <h3>Hexágono</h3>
+            <p>Polígono de seis lados. Aparece con frecuencia en mosaicos y estructuras naturales.</p>
+            <span class="formula-tag">6 lados</span>
+        </div>
+
+        <div class="figure-card">
+            <div class="shape-preview">
+                <svg class="shape-svg pulse-shape" viewBox="0 0 120 120" aria-label="Círculo">
+                    <circle class="fill-green" cx="60" cy="60" r="36"></circle>
+                </svg>
+            </div>
+            <h3>Círculo</h3>
+            <p>Conjunto de puntos que están a la misma distancia del centro.</p>
+            <span class="formula-tag">\(A = \pi r^2\), \(C = 2\pi r\)</span>
+        </div>
+    </div>
+</div>
+
+<div class="topic-section">
+    <h2>3. Perímetro y área</h2>
+    <p>El <strong>perímetro</strong> es la longitud del contorno de una figura. El <strong>área</strong> mide la superficie que ocupa.</p>
+
+    <div class="math-expression">
+    \[
+    P_{\text{cuadrado}} = 4l, \quad A_{\text{cuadrado}} = l^2
+    \]
+    </div>
+
+    <div class="math-expression">
+    \[
+    P_{\text{rectángulo}} = 2(a+b), \quad A_{\text{rectángulo}} = ab
+    \]
+    </div>
+
+    <div class="math-expression">
+    \[
+    A_{\text{triángulo}} = \frac{b\cdot h}{2}, \quad A_{\text{círculo}} = \pi r^2
+    \]
+    </div>
+</div>
+
+<div class="topic-section">
+    <h2>4. Postulados de Euclides</h2>
+    <p>Los postulados de Euclides son ideas fundamentales sobre las que se construye la geometría clásica. Aquí los presentas de forma visual y pedagógica.</p>
+
+    <div class="axioms-grid">
+        <div class="axiom-card">
+            <div class="axiom-visual">
+                <svg class="axiom-svg" viewBox="0 0 120 120" aria-label="Postulado 1">
+                    <circle class="point blink-point" cx="24" cy="60" r="5"></circle>
+                    <circle class="point blink-point" cx="96" cy="60" r="5"></circle>
+                    <line class="stroke-main draw-line" x1="24" y1="60" x2="96" y2="60"></line>
+                </svg>
+            </div>
+            <h3>Postulado 1</h3>
+            <p>Por dos puntos distintos pasa una única recta. Es la base para construir segmentos y trayectorias rectas.</p>
+        </div>
+
+        <div class="axiom-card">
+            <div class="axiom-visual">
+                <svg class="axiom-svg" viewBox="0 0 120 120" aria-label="Postulado 2">
+                    <line class="stroke-main" x1="20" y1="60" x2="82" y2="60"></line>
+                    <line class="stroke-accent draw-line" x1="82" y1="60" x2="108" y2="60"></line>
+                    <circle class="point" cx="20" cy="60" r="5"></circle>
+                </svg>
+            </div>
+            <h3>Postulado 2</h3>
+            <p>Un segmento recto puede prolongarse indefinidamente en la misma dirección.</p>
+        </div>
+
+        <div class="axiom-card">
+            <div class="axiom-visual">
+                <svg class="axiom-svg" viewBox="0 0 120 120" aria-label="Postulado 3">
+                    <circle class="point" cx="60" cy="60" r="5"></circle>
+                    <circle class="stroke-main pulse-shape" cx="60" cy="60" r="28"></circle>
+                    <circle class="stroke-accent pulse-shape" cx="60" cy="60" r="40" style="animation-delay: .3s;"></circle>
+                </svg>
+            </div>
+            <h3>Postulado 3</h3>
+            <p>Con cualquier centro y cualquier radio se puede trazar una circunferencia.</p>
+        </div>
+
+        <div class="axiom-card">
+            <div class="axiom-visual">
+                <svg class="axiom-svg" viewBox="0 0 120 120" aria-label="Postulado 4">
+                    <path class="stroke-main" d="M30 90 L30 30 L90 30"></path>
+                    <path class="stroke-accent" d="M30 90 L30 30 L90 30" transform="translate(0,8)"></path>
+                </svg>
+            </div>
+            <h3>Postulado 4</h3>
+            <p>Todos los ángulos rectos son iguales entre sí. Esto permite comparar construcciones rectangulares y ortogonales.</p>
+        </div>
+
+        <div class="axiom-card">
+            <div class="axiom-visual">
+                <svg class="axiom-svg" viewBox="0 0 120 120" aria-label="Postulado 5">
+                    <line class="stroke-main" x1="20" y1="35" x2="100" y2="35"></line>
+                    <line class="stroke-main" x1="20" y1="85" x2="100" y2="85"></line>
+                    <line class="stroke-accent tilt-shape" x1="40" y1="100" x2="70" y2="20"></line>
+                </svg>
+            </div>
+            <h3>Postulado 5</h3>
+            <p>Si una recta corta a otras dos y la suma de ángulos internos de un lado es menor que 180°, esas rectas se encontrarán en ese lado. Este postulado se relaciona con el paralelismo.</p>
+        </div>
+    </div>
+</div>
+
+<div class="topic-section">
+    <h2>5. Teorema de Pitágoras</h2>
+    <div class="math-expression">
+    \[
+    a^2 + b^2 = c^2
+    \]
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong> en un triángulo rectángulo con catetos 3 y 4:</p>
+        <div class="math-expression">
+        \[
+        3^2 + 4^2 = 9 + 16 = 25 \Rightarrow c = 5
+        \]
+        </div>
+    </div>
+</div>
+
+<div class="topic-section">
+    <h2>6. Ángulos y medida angular</h2>
+    <div class="math-expression">
+    \[
+    180^\circ = \pi \text{ rad}
+    \]
+    </div>
+
+    <div class="math-expression">
+    \[
+    \theta(\text{rad}) = \frac{\pi}{180}\,\theta(^\circ)
+    \]
+    </div>
+
+    <ul class="clean-list">
+        <li><strong>Ángulo agudo:</strong> mide menos de 90°.</li>
+        <li><strong>Ángulo recto:</strong> mide 90°.</li>
+        <li><strong>Ángulo obtuso:</strong> mide más de 90° y menos de 180°.</li>
+        <li><strong>Ángulo llano:</strong> mide 180°.</li>
+    </ul>
+</div>
+
+<div class="topic-section">
+    <h2>7. Geometría analítica</h2>
+    <h3>Distancia entre dos puntos</h3>
+    <div class="math-expression">
+    \[
+    d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+    \]
+    </div>
+
+    <h3>Pendiente de una recta</h3>
+    <div class="math-expression">
+    \[
+    m = \frac{y_2 - y_1}{x_2 - x_1}
+    \]
+    </div>
+</div>
+
+<div class="topic-section">
+    <h2>8. Ecuación de la recta</h2>
+    <div class="math-expression">
+    \[
+    y = mx + b
+    \]
+    </div>
+
+    <div class="example-box">
+        <p><strong>Ejemplo:</strong></p>
+        <div class="math-expression">
+        \[
+        y = 2x + 1
+        \]
+        </div>
+        <p>En esta expresión, <strong>m = 2</strong> representa la pendiente y <strong>b = 1</strong> representa el punto donde la recta corta el eje vertical.</p>
+    </div>
+</div>
+
+<div class="topic-section">
+    <h2>9. Sólidos regulares</h2>
+    <p>Los sólidos regulares o <strong>sólidos platónicos</strong> son cuerpos tridimensionales formados por caras congruentes que son polígonos regulares. En todos sus vértices se unen el mismo número de caras.</p>
+
+    <div class="solid-grid">
+        <div class="solid-card">
+            <div class="solid-preview">
+                <svg class="solid-svg spin-slow" viewBox="0 0 120 120" aria-label="Tetraedro">
+                    <polygon class="fill-soft" points="60,18 24,88 96,88"></polygon>
+                    <line class="stroke-main" x1="60" y1="18" x2="60" y2="98"></line>
+                    <line class="stroke-main" x1="24" y1="88" x2="60" y2="98"></line>
+                    <line class="stroke-main" x1="96" y1="88" x2="60" y2="98"></line>
+                </svg>
+            </div>
+            <h3>Tetraedro</h3>
+            <p>Tiene 4 caras triangulares equiláteras. Es el sólido platónico más simple.</p>
+        </div>
+
+        <div class="solid-card">
+            <div class="solid-preview">
+                <svg class="solid-svg tilt-shape" viewBox="0 0 120 120" aria-label="Hexaedro o cubo">
+                    <rect class="fill-green" x="24" y="34" width="42" height="42"></rect>
+                    <rect class="fill-soft" x="50" y="20" width="42" height="42"></rect>
+                    <line class="stroke-main" x1="24" y1="34" x2="50" y2="20"></line>
+                    <line class="stroke-main" x1="66" y1="34" x2="92" y2="20"></line>
+                    <line class="stroke-main" x1="24" y1="76" x2="50" y2="62"></line>
+                    <line class="stroke-main" x1="66" y1="76" x2="92" y2="62"></line>
+                </svg>
+            </div>
+            <h3>Hexaedro regular (cubo)</h3>
+            <p>Tiene 6 caras cuadradas iguales. Todos sus bordes tienen la misma longitud.</p>
+        </div>
+
+        <div class="solid-card">
+            <div class="solid-preview">
+                <svg class="solid-svg float-shape" viewBox="0 0 120 120" aria-label="Octaedro">
+                    <polygon class="fill-soft" points="60,14 96,60 60,106 24,60"></polygon>
+                    <line class="stroke-main" x1="60" y1="14" x2="60" y2="106"></line>
+                    <line class="stroke-main" x1="24" y1="60" x2="96" y2="60"></line>
+                </svg>
+            </div>
+            <h3>Octaedro</h3>
+            <p>Tiene 8 caras triangulares equiláteras. Puede verse como dos pirámides unidas por la base.</p>
+        </div>
+
+        <div class="solid-card">
+        <div class="solid-preview">
+        <img class="solid-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dodecahedron.svg" alt="Dodecaedro regular con caras pentagonales">
+        </div>
+
+        <h3>Dodecaedro</h3>
+        <p>Tiene 12 caras pentagonales regulares. Es una figura más compleja y muy simétrica.</p>
+        </div>
+
+
+
+        <div class="solid-card">
+            <div class="solid-preview">
+            <img class="solid-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Icosahedron.svg" alt="Icosaedro regular con caras triangulares equiláteras">
+        </div>
+        <h3>Icosaedro</h3>
+        <p>Tiene 20 caras triangulares equiláteras. Es uno de los sólidos regulares con mayor número de caras.</p>
+        </div>
+    </div>
+
+    <p class="solids-note">Nota: estas ilustraciones son representaciones visuales simplificadas para apoyar la comprensión del estudiante dentro de la plataforma.</p>
+
+    <h3>9.1 Tabla resumen de sólidos regulares</h3>
+        <div class="math-expression product-table">
+        \[
+        \begin{array}{|c|c|c|c|c|}
+        \hline
+        \textbf{Sólido} & \textbf{Caras} & \textbf{Tipo de cara} & \textbf{Aristas} & \textbf{Vértices} \\
+        \hline
+        \text{Tetraedro} & 4 & \text{Triángulos equiláteros} & 6 & 4 \\
+        \hline
+        \text{Hexaedro} & 6 & \text{Cuadrados} & 12 & 8 \\
+        \hline
+        \text{Octaedro} & 8 & \text{Triángulos equiláteros} & 12 & 6 \\
+        \hline
+        \text{Dodecaedro} & 12 & \text{Pentágonos regulares} & 30 & 20 \\
+        \hline
+        \text{Icosaedro} & 20 & \text{Triángulos equiláteros} & 30 & 12 \\
+        \hline
+        \end{array}
+        \]
+        </div>
+</div>
+
+
+
+
+
+<div class="topic-section">
+    <h2>10. ¿Sabías que...? La suma de los ángulos de un triángulo no siempre es 180°</h2>
+    <div class="curious-box">
+        <div class="curious-title">
+            <span></span>
+            <h3>Un dato curioso de la geometría</h3>
+        </div>
+        <p>En la geometría plana que se estudia normalmente en el colegio, la suma de los ángulos internos de un triángulo siempre es <strong>180°</strong>. Sin embargo, esta propiedad cambia cuando el triángulo se construye en otros espacios geométricos.</p>
+
+        <div class="geometry-compare-grid external-geometry-grid">
+            <div class="geometry-compare-card external-geometry-card">
+                <div class="wiki-visual-frame">
+                    <img class="wiki-geometry-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Basic_triangle.svg" alt="Triángulo en geometría plana tomado de Wikimedia Commons">
+                </div>
+
+                <h3>Geometría plana</h3>
+                <p>En el plano euclidiano, los lados del triángulo son segmentos rectos y la suma de sus ángulos interiores es exactamente:</p>
+                <div class="math-expression">
+                    \[
+                    \alpha + \beta + \gamma = 180^\circ
+                    \]
+                </div>
+            </div>
+
+            <div class="geometry-compare-card external-geometry-card">
+                <div class="wiki-visual-frame">
+                    <img class="wiki-geometry-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Spherical_triangle.svg" alt="Triángulo en geometría esférica tomado de Wikimedia Commons">
+                </div>
+                <h3>Geometría esférica</h3>
+                <p>Sobre una esfera, los lados del triángulo son arcos de circunferencia máxima. En este caso, la suma de sus ángulos interiores es <strong>mayor que 180°</strong>.</p>
+                <div class="math-expression">
+                    \[
+                    \alpha + \beta + \gamma > 180^\circ
+                    \]
+                </div>
+            </div>
+
+            <div class="geometry-compare-card external-geometry-card">
+                <div class="wiki-visual-frame">
+                    <img class="wiki-geometry-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hyperbolic_triangle.svg" alt="Triángulo en geometría hiperbólica tomado de Wikimedia Commons">
+                </div>
+                <h3>Geometría hiperbólica</h3>
+                <p>En la geometría hiperbólica, el espacio tiene curvatura negativa. Allí la suma de los ángulos interiores de un triángulo es <strong>menor que 180°</strong>.</p>
+                <div class="math-expression">
+                    \[
+                    \alpha + \beta + \gamma < 180^\circ
+                    \]
+                </div>
+            </div>
+        </div>
+
+        <div class="example-box">
+            <p><strong>¿Qué nos enseña esto?</strong> Que la geometría depende del espacio en el que trabajamos. Por eso, decir que todo triángulo suma 180° solo es completamente cierto en la geometría plana.</p>
+        </div>
+
+        <p class="external-note"><strong>Nota:</strong> Las imágenes de esta sección provienen de Wikimedia Commons, el repositorio multimedia usado por Wikipedia. Aquí se presentan con una animación visual suave para integrarlas mejor al diseño de la plataforma.</p>
+    </div>
+
+        
+    
+</div>
+
+
+
+
+<div class="topic-section">
+    <h2>10. Cierre</h2>
+    <div class="summary-box">
+        <ul class="clean-list">
+            <li>La geometría estudia formas planas y cuerpos en el espacio.</li>
+            <li>Las figuras planas más comunes permiten trabajar perímetros, áreas y relaciones entre ángulos.</li>
+            <li>Los postulados de Euclides son la base de la geometría clásica.</li>
+            <li>Los sólidos regulares muestran cómo las figuras planas también construyen cuerpos tridimensionales.</li>
+        </ul>
+    </div>
+</div>
+
+</div>
+</section>
+
+<footer class="module-footer">
+<div class="container">
+<p>Módulo de Geometría</p>
+</div>
+</footer>
+
+</body>
+</html>
